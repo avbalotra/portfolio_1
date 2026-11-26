@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Sky Gradient Day -->
+    <linearGradient id="skyDay" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3A6D9E"/>
+      <stop offset="40%" stop-color="#6299C9"/>
+      <stop offset="70%" stop-color="#92C3E5"/>
+      <stop offset="100%" stop-color="#BCE0F5"/>
+    </linearGradient>
+    <!-- Sky Gradient Night -->
+    <linearGradient id="skyNight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#080410"/>
+      <stop offset="45%" stop-color="#130C26"/>
+      <stop offset="75%" stop-color="#22163E"/>
+      <stop offset="100%" stop-color="#341B4D"/>
+    </linearGradient>
+    <!-- Sun Ray Glow -->
+    <radialGradient id="sunGlow" cx="25%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#FFF6D1" stop-opacity="0.75"/>
+      <stop offset="30%" stop-color="#FFE082" stop-opacity="0.40"/>
+      <stop offset="70%" stop-color="#FFCA28" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FFCA28" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sky Canvas -->
+  <rect width="100%" height="100%" fill="url(#skyDay)" class="mc-sky-rect"/>
+
+  <!-- Voxel Clouds (Layer 1 - High) -->
+  <g fill="#FFFFFF" opacity="0.65" class="mc-clouds-high">
+    <rect x="120" y="90" width="240" height="38"/>
+    <rect x="180" y="60" width="140" height="30"/>
+    <rect x="540" y="110" width="320" height="44"/>
+    <rect x="620" y="80" width="180" height="30"/>
+    <rect x="1100" y="85" width="280" height="40"/>
+    <rect x="1160" y="55" width="160" height="30"/>
+    <rect x="1520" y="120" width="340" height="46"/>
+  </g>
+
+  <!-- Far Distant Voxel Mountain Silhouettes (Layer 1) -->
+  <path d="M0 640 L180 540 L340 590 L520 480 L680 560 L860 460 L1040 540 L1260 450 L1440 530 L1660 470 L1820 540 L1920 510 L1920 1080 L0 1080 Z" fill="#4C769A" opacity="0.65"/>
+
+  <!-- Mid Mountain Range & Pine Ridges (Layer 2) -->
+  <path d="M0 720 L160 620 L300 660 L480 570 L640 640 L820 560 L980 630 L1180 540 L1360 620 L1560 550 L1740 630 L1920 580 L1920 1080 L0 1080 Z" fill="#396245" opacity="0.8"/>
+
+  <!-- Near Rolling Voxel Hills & Forest Canopy (Layer 3) -->
+  <path d="M0 810 L220 730 L440 780 L680 700 L920 760 L1160 680 L1420 750 L1680 690 L1920 740 L1920 1080 L0 1080 Z" fill="#2A5328"/>
+
+  <!-- Foreground Plains Slope (Layer 4) -->
+  <path d="M0 900 L320 840 L640 880 L1020 810 L1380 870 L1720 820 L1920 860 L1920 1080 L0 1080 Z" fill="#1E3F1A"/>
+
+  <!-- Subtle Pixel Village Block Silhouettes -->
+  <rect x="640" y="730" width="32" height="28" fill="#5A4738"/>
+  <polygon points="636,730 656,712 676,730" fill="#7A3626"/>
+  <rect x="680" y="722" width="40" height="36" fill="#4A3B2F"/>
+  <polygon points="674,722 700,700 726,722" fill="#632D20"/>
+  <rect x="652" y="744" width="8" height="14" fill="#FDE047" opacity="0.85"/>
+  <rect x="694" y="736" width="10" height="10" fill="#FDE047" opacity="0.85"/>
+</svg>

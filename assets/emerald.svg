@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges">
+  <!-- Outline -->
+  <path d="M10 2 L22 2 L30 10 L30 22 L22 30 L10 30 L2 22 L2 10 Z" fill="#0A3816"/>
+  <!-- Outer Bevel Dark -->
+  <path d="M10 4 L22 4 L28 10 L28 22 L22 28 L10 28 L4 22 L4 10 Z" fill="#0D5C24"/>
+  <!-- Facets -->
+  <polygon points="10,4 22,4 20,8 12,8" fill="#7ED348"/>
+  <polygon points="22,4 28,10 24,12 20,8" fill="#4EAC29"/>
+  <polygon points="28,10 28,22 24,20 24,12" fill="#1B6D1F"/>
+  <polygon points="28,22 22,28 20,24 24,20" fill="#145217"/>
+  <polygon points="22,28 10,28 12,24 20,24" fill="#0F4012"/>
+  <polygon points="10,28 4,22 8,20 12,24" fill="#1B6D1F"/>
+  <polygon points="4,22 4,10 8,12 8,20" fill="#4EAC29"/>
+  <polygon points="4,10 10,4 12,8 8,12" fill="#7ED348"/>
+  <!-- Inner Gem Core -->
+  <rect x="8" y="8" width="16" height="16" fill="#309B29"/>
+  <polygon points="10,10 16,10 14,14 10,14" fill="#B6F57D"/>
+  <polygon points="16,10 22,10 22,16 18,14" fill="#5ECB38"/>
+  <polygon points="10,16 16,16 14,22 10,20" fill="#227B1B"/>
+  <polygon points="16,16 22,16 22,22 16,22" fill="#185B13"/>
+</svg>

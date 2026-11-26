@@ -1,783 +1,1015 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ATHARAV BALOTRA — Creative Developer &amp; CSE (AI/ML)</title>
-
-  <meta name="description"
-    content="Atharav Balotra — First-year Computer Science Engineering student specializing in AI/ML. Creative developer portfolio featuring experimental typography, generative digital patterns, and Pitstop AI.">
+  <title>Atharav Balotra — Software Engineering &amp; Systems Architecture</title>
+  <meta name="description" content="Atharav Balotra — First-Year B.Tech CS &amp; AI/ML student at Newton School of Technology (ADYPU), Pune. S&amp;AI open-source contributor, systems programming, and applied AI developer.">
   <meta name="author" content="Atharav Balotra">
 
-  <!-- Monogram Vector Favicon -->
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23050505%22/><circle cx=%2250%22 cy=%2250%22 r=%2238%22 fill=%22none%22 stroke=%22%23FF3030%22 stroke-width=%223%22 stroke-dasharray=%224 4%22/><text y=%22.72em%22 x=%22.18em%22 font-size=%2255%22 font-family=%22sans-serif%22 font-weight=%22800%22 fill=%22%23ffffff%22>AB</text></svg>">
+  <!-- Monogram Pixel Vector Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563EB%22/><text y=%22.74em%22 x=%22.18em%22 font-size=%2254%22 font-family=%22sans-serif%22 font-weight=%22900%22 fill=%22%23FFFFFF%22>AB</text></svg>">
 
-  <!-- Google Fonts: Space Grotesk (Display & Body), IBM Plex Mono (Technical Monospace) -->
+  <!-- Typography: Space Grotesk (Headings), Inter (Body Text), JetBrains Mono (Specs & Task IDs), Press Start 2P (Corner Logo) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Pre-Paint Theme Initializer (Continuous Daylight Cycle & Auto-Theme by Time) -->
+  <script>
+    (function() {
+      try {
+        var mode = localStorage.getItem('mc_theme_mode') || 'auto';
+        var theme = 'day';
+        if (mode === 'auto') {
+          var hr = new Date().getHours() + new Date().getMinutes() / 60;
+          if (hr >= 6 && hr < 12) theme = 'day';
+          else if (hr >= 12 && hr < 17) theme = 'noon';
+          else if (hr >= 17 && hr < 20) theme = 'sunset';
+          else theme = 'night';
+        } else {
+          theme = mode;
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-theme-mode', mode);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'day');
+      }
+    })();
+  </script>
 
   <link rel="stylesheet" href="style.css">
 </head>
+<body class="mc-voxel-body">
 
-<body class="wodniack-creative">
-
-  <!-- Accessibility Skip Link -->
-  <a href="#hero" class="skip-link">Skip to central content</a>
-
-  <!-- ========================================================
-       GENERATIVE DIGITAL ENVIRONMENT (GLASSMORPHIC BACKDROP)
-       ======================================================== -->
-  <div class="generative-viewport" aria-hidden="true">
-    <div class="ambient-glow-orb ambient-orb-1"></div>
-    <div class="ambient-glow-orb ambient-orb-2"></div>
-    <canvas id="generativeCanvas" class="canvas-generative"></canvas>
-    <div class="screen-grid-overlay"></div>
-    <div class="screen-dither-vignette"></div>
-  </div>
+  <!-- Accessibility Skip Navigation -->
+  <a href="#about" class="mc-skip-nav">Skip to primary content</a>
 
   <!-- ========================================================
-       MINIMAL TECHNICAL HEADER & NAVIGATION
+       ATMOSPHERIC SHADER-LANDSCAPE BACKDROP & CELESTIAL SKY
        ======================================================== -->
-  <header class="creative-header" id="mainHeader">
-    <div class="header-container">
+  <div class="mc-atmosphere-layer" aria-hidden="true">
+    <img src="assets/shader-landscape.svg" class="mc-shader-backdrop" alt="Shader Landscape Backdrop">
 
-      <!-- Monogram & Identity -->
-      <a href="#hero" class="brand-anchor" aria-label="Atharav Balotra Homepage">
-        <div class="brand-badge">
-          <span class="red-dot"></span>
-          <span>AB</span>
+    <!-- Live Day/Sunset/Night Gradient Tint -->
+    <div class="mc-sky-tint-overlay"></div>
+    <div class="mc-vignette-overlay"></div>
+
+    <!-- Rich Horizon Glow (Sunset Terracotta / Morning Sunrise) -->
+    <div class="mc-horizon-glow"></div>
+
+    <!-- Celestial Vault: Sun, Volumetric Sunlight Rays, Moon & Twinkling Stars -->
+    <div class="mc-celestial-vault" id="mcCelestialVault">
+      
+      <!-- Volumetric Sunlight Rays / God-Rays (Diagonal light shafts) -->
+      <div class="mc-sun-rays" id="mcSunRays">
+        <div class="mc-ray mc-ray-1"></div>
+        <div class="mc-ray mc-ray-2"></div>
+        <div class="mc-ray mc-ray-3"></div>
+        <div class="mc-ray mc-ray-4"></div>
+        <div class="mc-ray mc-ray-5"></div>
+      </div>
+
+      <!-- Glowing Minecraft Square Sun -->
+      <div class="mc-sun-container" id="mcSun">
+        <div class="mc-sun-flare"></div>
+        <div class="mc-sun-core"></div>
+      </div>
+
+      <!-- Glowing Minecraft Silver Moon (with Crater Details) -->
+      <div class="mc-moon-container" id="mcMoon">
+        <div class="mc-moon-halo"></div>
+        <div class="mc-moon-core">
+          <div class="mc-moon-crater c1"></div>
+          <div class="mc-moon-crater c2"></div>
+          <div class="mc-moon-crater c3"></div>
+          <div class="mc-moon-crater c4"></div>
         </div>
-        <div class="brand-meta">
-          <span class="brand-title">ATHARAV BALOTRA</span>
-          <span class="brand-subtitle">CREATIVE DEV // CSE (AI/ML)</span>
-        </div>
-      </a>
+      </div>
 
-      <!-- Desktop Navigation Links (No Resume Link) -->
-      <nav class="header-nav" aria-label="Primary Navigation">
-        <ul class="nav-links-row">
-          <li><a href="#hero" class="nav-link-item active" data-section="hero"><span class="idx">00.</span><span
-                class="nav-label">Index</span></a></li>
-          <li><a href="#pitstop" class="nav-link-item" data-section="pitstop"><span class="idx">01.</span><span
-                class="nav-label">Pitstop&nbsp;AI</span></a></li>
-          <li><a href="#about" class="nav-link-item" data-section="about"><span class="idx">02.</span><span
-                class="nav-label">About</span></a></li>
-          <li><a href="#experience" class="nav-link-item" data-section="experience"><span class="idx">03.</span><span
-                class="nav-label">Trajectory</span></a></li>
-          <li><a href="#skills" class="nav-link-item" data-section="skills"><span class="idx">04.</span><span
-                class="nav-label">Skills</span></a></li>
-          <li><a href="#education" class="nav-link-item" data-section="education"><span class="idx">05.</span><span
-                class="nav-label">Education</span></a></li>
-          <li><a href="#contact" class="nav-link-item" data-section="contact"><span class="idx">06.</span><span
-                class="nav-label">Uplink</span></a></li>
-        </ul>
-      </nav>
+      <!-- Twinkling Pixel Stars Vault (42 Stars with Organic Positioning) -->
+      <div class="mc-stars-vault" id="mcStarsVault">
+        <div class="mc-star" style="top: 5%; left: 8%; width: 2px; height: 2px; --twinkle-dur: 2.1s; --twinkle-delay: 0.1s;"></div>
+        <div class="mc-star" style="top: 8%; left: 24%; width: 3px; height: 3px; --twinkle-dur: 3.2s; --twinkle-delay: 1.4s;"></div>
+        <div class="mc-star" style="top: 12%; left: 42%; width: 2px; height: 2px; --twinkle-dur: 2.6s; --twinkle-delay: 0.5s;"></div>
+        <div class="mc-star" style="top: 6%; left: 63%; width: 4px; height: 4px; --twinkle-dur: 1.9s; --twinkle-delay: 2.1s;"></div>
+        <div class="mc-star" style="top: 10%; left: 88%; width: 2px; height: 2px; --twinkle-dur: 3.0s; --twinkle-delay: 0.8s;"></div>
+        <div class="mc-star" style="top: 16%; left: 14%; width: 3px; height: 3px; --twinkle-dur: 2.4s; --twinkle-delay: 1.8s;"></div>
+        <div class="mc-star" style="top: 19%; left: 33%; width: 2px; height: 2px; --twinkle-dur: 3.5s; --twinkle-delay: 0.3s;"></div>
+        <div class="mc-star" style="top: 14%; left: 54%; width: 3px; height: 3px; --twinkle-dur: 2.8s; --twinkle-delay: 2.5s;"></div>
+        <div class="mc-star" style="top: 18%; left: 71%; width: 2px; height: 2px; --twinkle-dur: 2.2s; --twinkle-delay: 1.1s;"></div>
+        <div class="mc-star" style="top: 22%; left: 93%; width: 3px; height: 3px; --twinkle-dur: 3.1s; --twinkle-delay: 0.6s;"></div>
+        <div class="mc-star" style="top: 25%; left: 6%; width: 2px; height: 2px; --twinkle-dur: 2.7s; --twinkle-delay: 1.9s;"></div>
+        <div class="mc-star" style="top: 28%; left: 22%; width: 4px; height: 4px; --twinkle-dur: 3.4s; --twinkle-delay: 0.9s;"></div>
+        <div class="mc-star" style="top: 24%; left: 48%; width: 2px; height: 2px; --twinkle-dur: 2.0s; --twinkle-delay: 2.7s;"></div>
+        <div class="mc-star" style="top: 29%; left: 65%; width: 3px; height: 3px; --twinkle-dur: 2.9s; --twinkle-delay: 1.3s;"></div>
+        <div class="mc-star" style="top: 26%; left: 82%; width: 2px; height: 2px; --twinkle-dur: 3.3s; --twinkle-delay: 0.4s;"></div>
+        <div class="mc-star" style="top: 33%; left: 12%; width: 3px; height: 3px; --twinkle-dur: 2.5s; --twinkle-delay: 2.2s;"></div>
+        <div class="mc-star" style="top: 36%; left: 29%; width: 2px; height: 2px; --twinkle-dur: 3.6s; --twinkle-delay: 1.6s;"></div>
+        <div class="mc-star" style="top: 34%; left: 58%; width: 2px; height: 2px; --twinkle-dur: 2.3s; --twinkle-delay: 0.7s;"></div>
+        <div class="mc-star" style="top: 38%; left: 76%; width: 4px; height: 4px; --twinkle-dur: 3.0s; --twinkle-delay: 2.0s;"></div>
+        <div class="mc-star" style="top: 35%; left: 91%; width: 2px; height: 2px; --twinkle-dur: 2.7s; --twinkle-delay: 1.0s;"></div>
+        <div class="mc-star" style="top: 42%; left: 4%; width: 3px; height: 3px; --twinkle-dur: 3.2s; --twinkle-delay: 0.2s;"></div>
+        <div class="mc-star" style="top: 45%; left: 19%; width: 2px; height: 2px; --twinkle-dur: 2.4s; --twinkle-delay: 1.7s;"></div>
+        <div class="mc-star" style="top: 41%; left: 39%; width: 3px; height: 3px; --twinkle-dur: 3.5s; --twinkle-delay: 2.4s;"></div>
+        <div class="mc-star" style="top: 46%; left: 52%; width: 2px; height: 2px; --twinkle-dur: 2.1s; --twinkle-delay: 0.8s;"></div>
+        <div class="mc-star" style="top: 43%; left: 68%; width: 2px; height: 2px; --twinkle-dur: 2.8s; --twinkle-delay: 1.5s;"></div>
+        <div class="mc-star" style="top: 48%; left: 85%; width: 3px; height: 3px; --twinkle-dur: 3.3s; --twinkle-delay: 2.8s;"></div>
+        <div class="mc-star" style="top: 52%; left: 10%; width: 2px; height: 2px; --twinkle-dur: 2.5s; --twinkle-delay: 0.6s;"></div>
+        <div class="mc-star" style="top: 55%; left: 27%; width: 4px; height: 4px; --twinkle-dur: 3.1s; --twinkle-delay: 1.9s;"></div>
+        <div class="mc-star" style="top: 51%; left: 45%; width: 2px; height: 2px; --twinkle-dur: 2.2s; --twinkle-delay: 1.2s;"></div>
+        <div class="mc-star" style="top: 56%; left: 62%; width: 3px; height: 3px; --twinkle-dur: 3.4s; --twinkle-delay: 0.4s;"></div>
+        <div class="mc-star" style="top: 53%; left: 79%; width: 2px; height: 2px; --twinkle-dur: 2.9s; --twinkle-delay: 2.3s;"></div>
+        <div class="mc-star" style="top: 58%; left: 95%; width: 2px; height: 2px; --twinkle-dur: 2.6s; --twinkle-delay: 1.1s;"></div>
+        <div class="mc-star" style="top: 61%; left: 16%; width: 3px; height: 3px; --twinkle-dur: 3.0s; --twinkle-delay: 1.6s;"></div>
+        <div class="mc-star" style="top: 64%; left: 35%; width: 2px; height: 2px; --twinkle-dur: 2.3s; --twinkle-delay: 0.5s;"></div>
+        <div class="mc-star" style="top: 60%; left: 56%; width: 4px; height: 4px; --twinkle-dur: 3.5s; --twinkle-delay: 2.0s;"></div>
+        <div class="mc-star" style="top: 63%; left: 73%; width: 2px; height: 2px; --twinkle-dur: 2.7s; --twinkle-delay: 0.9s;"></div>
+        <div class="mc-star" style="top: 66%; left: 88%; width: 3px; height: 3px; --twinkle-dur: 3.2s; --twinkle-delay: 1.4s;"></div>
+        <div class="mc-star" style="top: 7%; left: 50%; width: 3px; height: 3px; --twinkle-dur: 2.8s; --twinkle-delay: 2.6s;"></div>
+        <div class="mc-star" style="top: 15%; left: 2%; width: 2px; height: 2px; --twinkle-dur: 3.3s; --twinkle-delay: 0.7s;"></div>
+        <div class="mc-star" style="top: 30%; left: 98%; width: 3px; height: 3px; --twinkle-dur: 2.5s; --twinkle-delay: 1.8s;"></div>
+        <div class="mc-star" style="top: 49%; left: 2%; width: 2px; height: 2px; --twinkle-dur: 3.1s; --twinkle-delay: 2.2s;"></div>
+        <div class="mc-star" style="top: 67%; left: 48%; width: 2px; height: 2px; --twinkle-dur: 2.4s; --twinkle-delay: 1.0s;"></div>
+      </div>
 
-      <!-- Telemetry Status & Mobile Toggle -->
-      <div class="header-telemetry">
-        <a href="#contact" class="status-indicator" title="Status: Open to internships">
-          <span class="status-indicator-dot" aria-hidden="true"></span>
-          <span class="status-indicator-text">OPEN TO INTERNSHIPS</span>
-        </a>
-        <span class="clock-display" id="telemetryClock">--:--:-- UTC</span>
-
-        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation Drawer"
-          aria-expanded="false">
-          <span class="toggle-line"></span>
-          <span class="toggle-line"></span>
-        </button>
+      <!-- Drifting Pixel Clouds (Overhead in Day / Noon) -->
+      <div class="mc-pixel-clouds" id="mcPixelClouds">
+        <div class="mc-cloud mc-cloud-1"></div>
+        <div class="mc-cloud mc-cloud-2"></div>
+        <div class="mc-cloud mc-cloud-3"></div>
       </div>
 
     </div>
+  </div>
 
-    <!-- Mobile Drawer Menu (No Resume Button) -->
-    <div class="mobile-drawer-menu" id="mobileDrawerMenu" aria-hidden="true">
-      <ul class="mobile-drawer-list">
-        <li><a href="#hero" class="mobile-item"><span class="m-idx">00.</span>Index</a></li>
-        <li><a href="#pitstop" class="mobile-item"><span class="m-idx">01.</span>Pitstop&nbsp;AI</a></li>
-        <li><a href="#about" class="mobile-item"><span class="m-idx">02.</span>About</a></li>
-        <li><a href="#experience" class="mobile-item"><span class="m-idx">03.</span>Trajectory</a></li>
-        <li><a href="#skills" class="mobile-item"><span class="m-idx">04.</span>Skills</a></li>
-        <li><a href="#education" class="mobile-item"><span class="m-idx">05.</span>Education</a></li>
-        <li><a href="#contact" class="mobile-item"><span class="m-idx">06.</span>Uplink</a></li>
+  <!-- Falling Pixel Leaves Canvas (Lightweight, 20 particles) -->
+  <canvas id="mcLeavesCanvas" class="mc-leaves-canvas" aria-hidden="true"></canvas>
+
+  <img src="assets/corner-leaves.svg" class="mc-corner-leaves mc-corner-leaves-left" aria-hidden="true" alt="">
+  <img src="assets/corner-leaves.svg" class="mc-corner-leaves mc-corner-leaves-right" aria-hidden="true" alt="">
+
+  <!-- ========================================================
+       TOP HUD NAVIGATION BAR (FROSTED GLASS PILL WITH FOLDER TABS)
+       ======================================================== -->
+  <header class="mc-hud-header" id="hudHeader">
+    <nav class="mc-top-hud" aria-label="Primary Navigation">
+      
+      <!-- Brand Logo + Tiny Corner Pixel Monogram (Strictly restricted here) -->
+      <a href="#about" class="mc-hud-brand" aria-label="Atharav Balotra — Home">
+        <img src="assets/grass-block.svg" alt="Block" class="mc-brand-block-icon" width="18" height="18">
+        <span class="mc-brand-title">ATHARAV.DEV</span>
+      </a>
+
+      <!-- Center Section Tabs (6 Exact Section Links) -->
+      <ul class="mc-hud-tabs" id="hudTabsList">
+        <div class="mc-nav-indicator" id="mcNavIndicator" aria-hidden="true"></div>
+        <li class="mc-hud-tab"><a href="#about" class="mc-hud-tab-link active" data-section="about">About</a></li>
+        <li class="mc-hud-tab"><a href="#skills" class="mc-hud-tab-link" data-section="skills">Skills</a></li>
+        <li class="mc-hud-tab"><a href="#contributions" class="mc-hud-tab-link" data-section="contributions">S&amp;AI PRs</a></li>
+        <li class="mc-hud-tab"><a href="#projects" class="mc-hud-tab-link" data-section="projects">Projects</a></li>
+        <li class="mc-hud-tab"><a href="#education" class="mc-hud-tab-link" data-section="education">Education</a></li>
+        <li class="mc-hud-tab"><a href="#contact" class="mc-hud-tab-link" data-section="contact">Contact</a></li>
       </ul>
-      <div class="mobile-drawer-footer">
-        <a href="#contact" class="status-indicator mobile-status-indicator">
-          <span class="status-indicator-dot" aria-hidden="true"></span>
-          <span class="status-indicator-text">OPEN TO INTERNSHIPS</span>
-        </a>
+
+      <!-- Right HUD Utilities -->
+      <div class="mc-hud-utilities">
+        <!-- Continuous Daylight Cycle & Manual Override Switcher -->
+        <button class="mc-theme-btn" id="mcThemeBtn" aria-label="Toggle Minecraft Daylight Cycle theme" title="Cycle Theme Mode (AUTO / DAY / SUNSET / NIGHT)">
+          <span class="mc-theme-icon" id="mcThemeIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </span>
+          <span class="mc-theme-label" id="mcThemeLabel">AUTO (DAY)</span>
+        </button>
+
+        <button class="mc-mobile-menu-btn" id="mcMobileMenuBtn" aria-label="Toggle navigation drawer" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
+
+      <!-- Glowing Minecraft Emerald XP Scroll Progress Bar (3px) -->
+      <div class="mc-nav-scroll-track" aria-hidden="true">
+        <div class="mc-nav-scroll-bar" id="mcNavScrollBar"></div>
+      </div>
+
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mc-mobile-drawer" id="mcMobileDrawer" aria-hidden="true">
+      <ul class="mc-mobile-drawer-list">
+        <li><a href="#about" class="mc-mobile-drawer-link">About</a></li>
+        <li><a href="#skills" class="mc-mobile-drawer-link">Skills</a></li>
+        <li><a href="#contributions" class="mc-mobile-drawer-link">S&amp;AI PRs</a></li>
+        <li><a href="#projects" class="mc-mobile-drawer-link">Projects</a></li>
+        <li><a href="#education" class="mc-mobile-drawer-link">Education</a></li>
+        <li><a href="#contact" class="mc-mobile-drawer-link">Contact</a></li>
+      </ul>
     </div>
   </header>
 
   <!-- ========================================================
-       MAIN STAGE: EDITORIAL SECTORS
+       MAIN CONTENT CONTAINER
        ======================================================== -->
-  <main class="main-content" id="main-content">
+  <main class="mc-container" id="mainContent">
 
-    <!-- ----------------------------------------------------
-         HERO SECTION: OVERSIZED EDITORIAL TYPOGRAPHY
-         ---------------------------------------------------- -->
-    <section class="hero-stage" id="hero">
-      <div class="hero-main-container">
-
-        <!-- Metadata Row -->
-        <div class="hero-meta-row">
-          <span class="hero-tag">
-            <span class="hero-tag-dot"></span>
-            <span>ATHARAV BALOTRA [19.076° N, 72.877° E]</span>
+    <!-- ======================================================
+         SECTION 1: ABOUT ME (#about) — HERO QUEST CARD
+         ====================================================== -->
+    <section class="mc-section" id="about" aria-labelledby="heading-about">
+      <div class="mc-gui-panel mc-hero-card mc-reveal-pop">
+        
+        <!-- Section Eyebrow Tag inside Hero Card (replaces redundant external bar) -->
+        <div class="mc-hero-eyebrow-row">
+          <span class="mc-section-eyebrow" id="heading-about">
+            <img src="assets/grass-block.svg" width="13" height="13" alt="" aria-hidden="true" class="mc-eyebrow-icon">
+            01 · ABOUT ME
           </span>
-          <span>[ FIRST-YEAR CSE // AI/ML SPECIALIZATION ]</span>
+          <span class="mc-eyebrow-tag">OVERWORLD // ESSAY</span>
         </div>
 
-        <!-- Massive Kinetic Typography Heading -->
-        <div class="hero-headline-wrap">
-          <h1 class="hero-massive-title" id="heroMassiveTitle">
-            <span class="title-line" data-text="ATHARAV">ATHARAV</span>
-            <span class="title-line" data-text="BALOTRA">BALOTRA</span>
-          </h1>
+        <!-- Dynamic Time-Based Greeting Banner & Live World-Clock -->
+        <div class="mc-time-greeting-banner" id="mcTimeGreetingBanner">
+          <div class="mc-greeting-inner">
+            <span class="mc-greeting-icon" aria-hidden="true">⚔️</span>
+            <span class="mc-greeting-text" id="mcGreetingText">GOOD AFTERNOON, EXPLORER — WELCOME TO ATHARAV'S WORLD</span>
+          </div>
+          <div class="mc-world-clock-badge" id="mcWorldClockBadge">
+            <span class="mc-clock-pulse" aria-hidden="true"></span>
+            <span id="mcWorldClockText">LOCAL TIME: 13:20 · OVERWORLD DAY</span>
+          </div>
         </div>
 
-        <!-- Sub-Grid: Narrative Lead & Actions -->
-        <div class="hero-sub-grid">
+        <!-- Hero Header Row -->
+        <div class="mc-hero-header-row">
+          <div class="mc-hero-title-group">
+            <img src="assets/grass-block.svg" class="mc-hero-emblem" alt="Grass Block Emblem">
+            <div>
+              <h1 class="mc-hero-name">Atharav Balotra</h1>
+              <span class="mc-badge mc-badge-emerald" style="margin-top: 6px;">First-Year B.Tech CS &amp; AI/ML</span>
+            </div>
+          </div>
+          <div class="mc-badge mc-badge-gold">Location: Pune, India (IST)</div>
+        </div>
+
+        <!-- Title Slide Metadata Grid -->
+        <div class="mc-meta-grid">
+          <div class="mc-meta-item">
+            <span class="mc-meta-label">ROLE</span>
+            <span class="mc-meta-value">B.Tech CS &amp; AI/ML Student</span>
+          </div>
+          <div class="mc-meta-item">
+            <span class="mc-meta-label">INSTITUTION</span>
+            <span class="mc-meta-value">Newton School of Technology, ADYPU</span>
+          </div>
+          <div class="mc-meta-item">
+            <span class="mc-meta-label">GRADUATION</span>
+            <span class="mc-meta-value">Expected May 2030 (2026–2030)</span>
+          </div>
+        </div>
+
+        <!-- Bio Recessed Slot (Strictly 4 Sentences) -->
+        <div class="mc-slot mc-bio-slot">
+          <p class="mc-bio-text">
+            I am a first-year B.Tech student in Computer Science and Artificial Intelligence at Newton School of Technology, Ajeenkya DY Patil University. My core technical foundation spans Python, C programming, professional networking, Git/GitHub version control, and automated AI n8n workflows. Alongside contributing verified pull requests to the S&amp;AI-Projects open-source repository, I combine structured prompt engineering with modern AI tooling to ship functional full-stack web applications. I am seeking software engineering and automation internships where I can build reliable backend workflows and developer tools.
+          </p>
+        </div>
+
+        <!-- Quest Actions -->
+        <div class="mc-hero-actions">
+          <a href="https://github.com/avbalotra" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-emerald">
+            <img src="assets/emerald.svg" width="14" height="14" alt="" aria-hidden="true">
+            GitHub @avbalotra ↗
+          </a>
+          <a href="#contributions" class="mc-btn">
+            10 S&amp;AI Pull Requests ↗
+          </a>
+          <a href="#contact" class="mc-btn">
+            Get in Touch →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 2: SKILLS (#skills) — INVENTORY SLOTS & XP BAR
+         ====================================================== -->
+    <section class="mc-section" id="skills" aria-labelledby="heading-skills">
+      <div class="mc-section-header">
+        <div class="mc-section-title-wrap">
+          <img src="assets/emerald.svg" class="mc-section-icon" alt="">
+          <h2 class="mc-section-title" id="heading-skills">Skills</h2>
+        </div>
+        <span class="mc-section-tag">INVENTORY // 6 CORE ABILITIES</span>
+      </div>
+
+      <p class="mc-section-subtitle">
+        Core technical foundations across systems programming, version control, networking, and AI automation workflows.
+      </p>
+
+      <!-- Minecraft XP Level Bar -->
+      <div class="mc-xp-bar-container">
+        <div class="mc-xp-track">
+          <div class="mc-xp-fill"></div>
+        </div>
+        <div class="mc-xp-level-badge">LVL 100% VERIFIED</div>
+      </div>
+
+      <!-- 3-Column Bento Inventory Grid -->
+      <div class="mc-skills-grid">
+        
+        <!-- Column I: Core Systems & Programming -->
+        <div class="mc-skill-column">
+          <div class="mc-skill-category-badge">
+            <span>[I]</span> Core Systems &amp; Programming
+          </div>
+
+          <div class="mc-gui-panel mc-skill-card mc-reveal-pop">
+            <h3 class="mc-skill-title">Python</h3>
+            <div class="mc-slot">
+              <p class="mc-skill-desc">
+                Scripting, algorithmic problem solving, data structures, and automation logic.
+              </p>
+            </div>
+          </div>
+
+          <div class="mc-gui-panel mc-skill-card mc-reveal-pop">
+            <h3 class="mc-skill-title">C Programming</h3>
+            <div class="mc-slot">
+              <p class="mc-skill-desc">
+                Procedural programming, memory management, pointers, and low-level logic.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column II: Collaboration & Networking -->
+        <div class="mc-skill-column">
+          <div class="mc-skill-category-badge">
+            <span>[II]</span> Collaboration &amp; Networking
+          </div>
+
+          <div class="mc-gui-panel mc-skill-card mc-reveal-pop">
+            <div class="mc-skill-header-row">
+              <h3 class="mc-skill-title">Git &amp; GitHub</h3>
+              <a href="https://github.com/S-AI-Projects/bash/pulls?q=is%3Apr+author%3Aavbalotra" target="_blank" rel="noopener noreferrer" class="mc-skill-link-pill">10 PRs ↗</a>
+            </div>
+            <div class="mc-slot">
+              <p class="mc-skill-desc">
+                Branching, atomic commits, fork synchronization, and pull request workflows.
+              </p>
+            </div>
+          </div>
+
+          <div class="mc-gui-panel mc-skill-card mc-reveal-pop">
+            <div class="mc-skill-header-row">
+              <h3 class="mc-skill-title">Professional Networking &amp; Outreach</h3>
+              <a href="https://www.linkedin.com/in/atharav-balotra" target="_blank" rel="noopener noreferrer" class="mc-skill-link-pill">LinkedIn ↗</a>
+            </div>
+            <div class="mc-slot">
+              <p class="mc-skill-desc">
+                Building founder &amp; engineer connections on LinkedIn, cold outreach, community collaboration, and early-stage startup networking.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column III: Applied AI & Automation -->
+        <div class="mc-skill-column">
+          <div class="mc-skill-category-badge">
+            <span>[III]</span> Applied AI &amp; Automation
+          </div>
+
+          <div class="mc-gui-panel mc-skill-card mc-reveal-pop">
+            <h3 class="mc-skill-title">Prompt Engineering</h3>
+            <div class="mc-slot">
+              <p class="mc-skill-desc">
+                Structured system prompts, constraint design, few-shot formatting, and iterative AI prototyping.
+              </p>
+            </div>
+          </div>
+
+          <div class="mc-gui-panel mc-skill-card mc-reveal-pop">
+            <h3 class="mc-skill-title">AI &amp; n8n Workflows</h3>
+            <div class="mc-slot">
+              <p class="mc-skill-desc">
+                Multi-step webhook triggers, API integrations, and automated workflow orchestration.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 3: S&AI OPEN-SOURCE CONTRIBUTIONS (#contributions)
+         ====================================================== -->
+    <section class="mc-section" id="contributions" aria-labelledby="heading-contributions">
+      <div class="mc-section-header">
+        <div class="mc-section-title-wrap">
+          <img src="assets/grass-block.svg" class="mc-section-icon" alt="">
+          <h2 class="mc-section-title" id="heading-contributions">S&amp;AI PRs</h2>
+        </div>
+        <span class="mc-section-tag">QUEST BOARD // 10 VERIFIED PRS</span>
+      </div>
+
+      <!-- Repo Uplink Banner -->
+      <div class="mc-repo-banner">
+        <div class="mc-repo-info">
+          <img src="assets/grass-block.svg" class="mc-repo-icon" alt="">
           <div>
-            <div class="hero-lead-text">
-              Exploring intelligent systems. Building software. <span class="highlight-red">Creating new digital
-                experiences.</span>
-            </div>
-            <p class="hero-bio-p">
-              First-year Computer Science Engineering student specializing in AI/ML. Approaching computation through
-              mathematical rigor, autonomous workflow systems, and responsive digital interfaces.
-            </p>
-          </div>
-
-          <!-- Action Triggers (No Resume Button) -->
-          <div class="hero-actions-row">
-            <a href="#pitstop" class="btn-action-primary" aria-label="Explore Featured Project Pitstop AI">
-              <span>[01] EXPLORE PITSTOP AI</span>
-              <span>&rarr;</span>
-            </a>
-            <a href="#contact" class="btn-action-ghost" aria-label="Navigate to Contact Section">
-              <span>[02] GET IN TOUCH</span>
-              <span>&nearr;</span>
-            </a>
+            <div class="mc-repo-name">S-AI-Projects/bash</div>
+            <span style="font-size: 0.88rem; color: var(--mc-text-muted);">Official open-source Bash track exercise curriculum &amp; test harness.</span>
           </div>
         </div>
-
-      </div>
-
-      <!-- Kinetic Marquee Ticker Ribbon -->
-      <div class="kinetic-ticker-ribbon" aria-hidden="true">
-        <div class="ticker-track">
-          <span class="ticker-item">ATHARAV BALOTRA <span class="sep">/</span></span>
-          <span class="ticker-item">FIRST-YEAR CSE (AI/ML) <span class="sep">/</span></span>
-          <span class="ticker-item">PITSTOP AI IN PROGRESS <span class="sep">/</span></span>
-          <span class="ticker-item">CREATIVE DEVELOPMENT <span class="sep">/</span></span>
-          <span class="ticker-item">ALGORITHMIC RIGOR <span class="sep">/</span></span>
-          <span class="ticker-item">SYSTEMS ARCHITECTURE <span class="sep">/</span></span>
-          <!-- Cloned for seamless loop -->
-          <span class="ticker-item">ATHARAV BALOTRA <span class="sep">/</span></span>
-          <span class="ticker-item">FIRST-YEAR CSE (AI/ML) <span class="sep">/</span></span>
-          <span class="ticker-item">PITSTOP AI IN PROGRESS <span class="sep">/</span></span>
-          <span class="ticker-item">CREATIVE DEVELOPMENT <span class="sep">/</span></span>
-          <span class="ticker-item">ALGORITHMIC RIGOR <span class="sep">/</span></span>
-          <span class="ticker-item">SYSTEMS ARCHITECTURE <span class="sep">/</span></span>
+        <div style="display: flex; gap: 8px;">
+          <a href="https://github.com/S-AI-Projects/bash" target="_blank" rel="noopener noreferrer" class="mc-btn">
+            Repo ↗
+          </a>
+          <a href="https://github.com/S-AI-Projects/bash/pulls?q=is%3Apr+author%3Aavbalotra" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-emerald">
+            Verify All 10 PRs ↗
+          </a>
         </div>
       </div>
-    </section>
 
-    <!-- ----------------------------------------------------
-         01. SELECTED WORKS: PITSTOP AI (LARGE PRESENTATION)
-         ---------------------------------------------------- -->
-    <section class="editorial-sector" id="pitstop">
-      <div class="sector-wrap">
+      <!-- 2-Column Grid of 10 PR Quest Cards (Evaluator Scannable) -->
+      <div class="mc-prs-grid">
 
-        <header class="sector-editorial-header">
-          <div class="seh-index-row">
-            <span class="sec-num">01 // SELECTED WORKS</span>
-            <span class="sec-code">[ FEATURED VENTURE ]</span>
-          </div>
-          <div class="seh-title-row">
-            <h2 class="seh-large-title">PITSTOP AI</h2>
-            <p class="seh-desc-lead">
-              Autonomous workflow orchestration &amp; predictive execution engine.
-            </p>
-          </div>
-        </header>
-
-        <!-- Flagship Project Presentation: Pitstop AI -->
-        <article class="project-showcase-card">
-          <div class="psc-inner-grid">
-
-            <!-- Left Narrative Column -->
-            <div class="psc-col-main">
-              <div class="psc-header-group">
-                <div class="psc-eyebrow-row">
-                  <span class="psc-eyebrow">PROJECT 01 / IN DEVELOPMENT</span>
-                  <span class="psc-status-pill">
-                    <span class="psc-status-dot"></span>
-                    <span>IN DEVELOPMENT</span>
-                  </span>
-                </div>
-                <h3 class="psc-project-title">PITSTOP AI</h3>
-                <h4 class="psc-headline">Building Pitstop AI</h4>
-                <p class="psc-lead-desc">
-                  Pitstop AI is an ongoing exploratory project investigating autonomous workflow orchestration,
-                  predictive execution pipelines, and machine learning system coordination.
-                </p>
-              </div>
-
-              <!-- Project Overview -->
-              <div class="psc-block">
-                <h5 class="psc-block-heading">Project Overview</h5>
-                <p class="psc-block-text" id="pitstopOverviewText">
-                  Modern software workflows often involve complex, multi-stage task handoffs that introduce manual
-                  overhead and operational latency. Pitstop AI investigates how intelligent routing heuristics and
-                  modular execution pipelines can automate and coordinate computational workloads cleanly and reliably.
-                </p>
-              </div>
-
-              <!-- Current Progress -->
-              <div class="psc-block">
-                <h5 class="psc-block-heading">Current Progress</h5>
-                <p class="psc-block-text" id="pitstopProgressText">
-                  Currently in development. The project is focused on concept design, architecture planning, and early
-                  core prototype experimentation.
-                </p>
-              </div>
+        <!-- PR 1: R05-T040 (#104) -->
+        <article class="mc-gui-panel mc-pr-quest-card mc-reveal-pop">
+          <div class="mc-pr-top-bar">
+            <div class="mc-pr-title-group">
+              <span class="mc-task-pill">R05-T040</span>
+              <h3 class="mc-pr-heading">Add high-scores practice exercise</h3>
             </div>
-
-            <!-- Right Aside Column -->
-            <div class="psc-col-aside">
-              <div class="psc-block">
-                <h5 class="psc-block-heading">Key Highlights</h5>
-                <ul class="psc-highlights-list" id="pitstopHighlightsList">
-                  <li>
-                    <span class="ph-idx">01</span>
-                    <div class="ph-content">
-                      <strong>Intelligent Task Routing</strong>
-                      <p>Investigating autonomous pipeline coordination to streamline multi-stage execution flows.</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="ph-idx">02</span>
-                    <div class="ph-content">
-                      <strong>Latency &amp; Reliability</strong>
-                      <p>Focusing on execution-path optimization, predictable fallbacks, and robust error handling.</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="ph-idx">03</span>
-                    <div class="ph-content">
-                      <strong>Modular Architecture</strong>
-                      <p>Designed with clean component separation, adaptable boundaries, and privacy-first system
-                        design.</p>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-
-              <!-- Restrained Schematic Graphic -->
-              <div class="psc-linework-frame" aria-hidden="true">
-                <svg class="psc-linework-svg" viewBox="0 0 320 120" fill="none">
-                  <line x1="20" y1="60" x2="300" y2="60" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
-                  <line x1="80" y1="20" x2="80" y2="100" stroke="rgba(255,255,255,0.06)" stroke-width="1"
-                    stroke-dasharray="2 3" />
-                  <line x1="160" y1="10" x2="160" y2="110" stroke="rgba(255,48,48,0.25)" stroke-width="1" />
-                  <line x1="240" y1="20" x2="240" y2="100" stroke="rgba(255,255,255,0.06)" stroke-width="1"
-                    stroke-dasharray="2 3" />
-                  <circle cx="80" cy="60" r="3" fill="#ffffff" />
-                  <circle cx="160" cy="60" r="4" fill="#FF3030" />
-                  <circle cx="240" cy="60" r="3" fill="#ffffff" />
-                  <rect x="153" y="53" width="14" height="14" stroke="#FF3030" stroke-width="1" fill="none" />
-                  <text x="160" y="86" font-family="'JetBrains Mono', monospace" font-size="8" fill="#8E8E93"
-                    text-anchor="middle" letter-spacing="1">PITSTOP_AI // ARCH_V01</text>
-                </svg>
-              </div>
-
-              <!-- Status Footer -->
-              <div class="psc-meta-footer">
-                <div class="pmf-item">
-                  <span class="pmf-label">PROJECT STATUS</span>
-                  <span class="pmf-value highlight-red">IN DEVELOPMENT</span>
-                </div>
-                <div class="pmf-item">
-                  <span class="pmf-label">DEVELOPMENT STAGE</span>
-                  <span class="pmf-value">CONCEPT &amp; PROTOTYPE</span>
-                </div>
-              </div>
+            <a href="https://github.com/S-AI-Projects/bash/pull/104" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-emerald">
+              Open PR #104 ↗
+            </a>
+          </div>
+          <div class="mc-pr-slot-group">
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Code Modifications</span>
+              <p class="mc-spec-desc">Added high-scores to config.json and created high_scores.sh, .meta/example.sh, .meta/config.json, .meta/tests.toml (12 UUIDs), .meta/template.j2, high_scores.bats, and CLI docs in .docs/instructions.append.md.</p>
             </div>
-
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Technical Rationale</span>
+              <p class="mc-spec-desc">Implements latest, personalBest, personalTopThree, scores, and After variants cleanly in POSIX-safe Bash, passing validate_one_exercise, configlet lint, and shellcheck with zero warnings.</p>
+            </div>
           </div>
         </article>
 
-        <!-- Secondary Explorations (Hydrated from Maintainable Data Source) -->
-        <div class="secondary-projects-grid" id="secondaryProjectsContainer"></div>
-
-      </div>
-    </section>
-
-    <!-- ----------------------------------------------------
-         02. ABOUT SECTION: PERSPECTIVE & RIGOR
-         ---------------------------------------------------- -->
-    <section class="editorial-sector" id="about">
-      <div class="sector-wrap">
-
-        <header class="sector-editorial-header">
-          <div class="seh-index-row">
-            <span class="sec-num">02 // PERSPECTIVE &amp; RIGOR</span>
-            <span class="sec-code">[ MANIFESTO ]</span>
+        <!-- PR 2: R05-T039 (#103) -->
+        <article class="mc-gui-panel mc-pr-quest-card mc-reveal-pop">
+          <div class="mc-pr-top-bar">
+            <div class="mc-pr-title-group">
+              <span class="mc-task-pill">R05-T039</span>
+              <h3 class="mc-pr-heading">Make validate_exercises report all failures</h3>
+            </div>
+            <a href="https://github.com/S-AI-Projects/bash/pull/103" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-emerald">
+              Open PR #103 ↗
+            </a>
           </div>
-          <div class="seh-title-row">
-            <h2 class="seh-large-title">ENGINEERING FOUNDATIONS</h2>
-            <p class="seh-desc-lead">
-              First-year undergraduate engineering student specializing in Artificial Intelligence and Machine Learning.
-            </p>
-          </div>
-        </header>
-
-        <div class="editorial-about-grid">
-
-          <article class="about-manifesto-pane">
-            <h3 class="manifesto-big-statement">
-              Computation as a medium for intelligent systems and high-impact digital products.
-            </h3>
-            <div class="manifesto-paragraphs" id="aboutManifestoContainer">
-              <p>
-                I am a first-year Computer Science Engineering student specializing in Artificial Intelligence and
-                Machine Learning. My work centers on understanding foundational computation, exploring predictive
-                systems, and crafting responsive digital interfaces.
-              </p>
-              <p>
-                Rather than treating software as isolated code snippets, I approach engineering through system
-                design—analyzing how algorithmic pipelines, distributed data, and user interaction converge to solve
-                real problems.
-              </p>
-              <p>
-                Currently immersed in core data structures, algorithms, mathematical foundations of machine learning,
-                and hands-on full-stack development, with an intense focus on building and learning through active
-                exploration.
-              </p>
+          <div class="mc-pr-slot-group">
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Code Modifications</span>
+              <p class="mc-spec-desc">Updated bin/validate_exercises to iterate through every exercise instead of aborting on the first failure, tracking pass/fail counts and printing an N passed, M failed summary with failing exercise names.</p>
             </div>
-          </article>
-
-          <div class="principles-vertical-stack" id="principlesContainer">
-            <div class="principle-block">
-              <div class="pb-header">
-                <span>01 // EXPLORATION</span>
-              </div>
-              <h4 class="pb-title">Algorithmic Rigor</h4>
-              <p class="pb-desc">
-                Prioritizing strong computational logic, clean data structures, and efficient time-complexity over
-                superficial shortcuts.
-              </p>
-            </div>
-
-            <div class="principle-block">
-              <div class="pb-header">
-                <span>02 // ARCHITECTURE</span>
-              </div>
-              <h4 class="pb-title">Modern Engineering</h4>
-              <p class="pb-desc">
-                Developing scalable, maintainable software with clean separation of concerns and robust typing.
-              </p>
-            </div>
-
-            <div class="principle-block">
-              <div class="pb-header">
-                <span>03 // SYNTHESIS</span>
-              </div>
-              <h4 class="pb-title">Applied AI</h4>
-              <p class="pb-desc">
-                Investigating how neural models, vector embeddings, and predictive heuristics can be translated into
-                practical user tools.
-              </p>
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Technical Rationale</span>
+              <p class="mc-spec-desc">Prevents early exit on set -e pipelines so CI runs surface every broken exercise in a single pass while still returning exit status 1 when M > 0 and passing shellcheck -o all.</p>
             </div>
           </div>
+        </article>
 
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ----------------------------------------------------
-         03. EXPERIENCE: TRAJECTORY & LABS
-         ---------------------------------------------------- -->
-    <section class="editorial-sector" id="experience">
-      <div class="sector-wrap">
-
-        <header class="sector-editorial-header">
-          <div class="seh-index-row">
-            <span class="sec-num">03 // CHRONOLOGY</span>
-            <span class="sec-code">[ TRAJECTORY ]</span>
-          </div>
-          <div class="seh-title-row">
-            <h2 class="seh-large-title">ACADEMIC &amp; RESEARCH LEARNING</h2>
-            <p class="seh-desc-lead">
-              Genuine educational foundation, independent research, and practical engineering projects.
-            </p>
-          </div>
-        </header>
-
-        <div class="trajectory-stack" id="experienceTrajectoryContainer">
-
-          <div class="trajectory-card">
-            <div class="tc-top-row">
-              <div>
-                <h3 class="tc-role">Student Researcher &amp; Founder</h3>
-                <div class="tc-entity">Pitstop AI (Independent Project)</div>
-              </div>
-              <span class="tc-meta-pill">Independent Exploration // 2024 — Present</span>
+        <!-- PR 3: R05-T038 (#82) -->
+        <article class="mc-gui-panel mc-pr-quest-card mc-reveal-pop">
+          <div class="mc-pr-top-bar">
+            <div class="mc-pr-title-group">
+              <span class="mc-task-pill">R05-T038</span>
+              <h3 class="mc-pr-heading">Add topics and metadata for resistor-color in config.json</h3>
             </div>
-            <p class="tc-desc">
-              Leading system concept design, architecture planning, and computational exploration for an intelligent
-              workflow engine. Implementing core prototypes while studying pipeline optimization.
-            </p>
+            <a href="https://github.com/S-AI-Projects/bash/pull/82" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-emerald">
+              Open PR #82 ↗
+            </a>
           </div>
-
-          <div class="trajectory-card">
-            <div class="tc-top-row">
-              <div>
-                <h3 class="tc-role">Undergraduate Computer Science Student</h3>
-                <div class="tc-entity">Academic Curriculum &amp; Lab Studies</div>
-              </div>
-              <span class="tc-meta-pill">Academic Foundation // 2024 — Present</span>
+          <div class="mc-pr-slot-group">
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Code Modifications</span>
+              <p class="mc-spec-desc">Populated "topics": ["arrays"] for the resistor-color exercise in config.json and logged jq difficulty-2 comparisons against other array exercises.</p>
             </div>
-            <p class="tc-desc">
-              Engaged in comprehensive coursework covering programming paradigms, data structures, discrete mathematics,
-              and applied artificial intelligence fundamentals.
-            </p>
-          </div>
-
-          <div class="trajectory-card">
-            <div class="tc-top-row">
-              <div>
-                <h3 class="tc-role">Self-Directed Open Source &amp; Systems Explorer</h3>
-                <div class="tc-entity">Independent Engineering Labs</div>
-              </div>
-              <span class="tc-meta-pill">Personal Projects &amp; Learning // Ongoing</span>
-            </div>
-            <p class="tc-desc">
-              Experimenting with creative coding, interactive Canvas graphics, modern JavaScript patterns, and Linux
-              systems administration.
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ----------------------------------------------------
-         04. SKILLS: TECHNICAL CAPABILITIES
-         ---------------------------------------------------- -->
-    <section class="editorial-sector" id="skills">
-      <!-- Scientific Orbital & Coordinate Backdrop (Decorative behind content) -->
-      <div class="skills-scientific-backdrop" aria-hidden="true">
-        <div class="ssb-grid-lines"></div>
-        <svg class="ssb-orbital-svg" viewBox="0 0 640 640" fill="none">
-          <circle cx="320" cy="320" r="300" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="3 6" />
-          <circle cx="320" cy="320" r="220" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
-          <g class="ssb-orbit-loop">
-            <ellipse cx="320" cy="320" rx="280" ry="110" stroke="rgba(255,48,48,0.3)" stroke-width="1"
-              transform="rotate(-28 320 320)" />
-            <circle cx="510" cy="220" r="4" fill="#FF3030" />
-          </g>
-          <g class="ssb-orbit-loop-rev">
-            <ellipse cx="320" cy="320" rx="280" ry="110" stroke="rgba(255,255,255,0.12)" stroke-width="1"
-              transform="rotate(38 320 320)" />
-            <circle cx="130" cy="420" r="3" fill="#ffffff" />
-          </g>
-          <circle cx="320" cy="320" r="6" fill="#FF3030" />
-          <line x1="320" y1="20" x2="320" y2="620" stroke="rgba(255,255,255,0.04)" stroke-width="1"
-            stroke-dasharray="2 4" />
-          <line x1="20" y1="320" x2="620" y2="320" stroke="rgba(255,255,255,0.04)" stroke-width="1"
-            stroke-dasharray="2 4" />
-        </svg>
-        <div class="ssb-coord-tag ssb-coord-tl">SYS_GRID // 19.076° N, 72.877° E</div>
-        <div class="ssb-coord-tag ssb-coord-tr">FREQ // 1420.405 MHz [NOMINAL]</div>
-        <div class="ssb-coord-tag ssb-coord-bl">MODULE_COUNT // 04 VERIFIED</div>
-        <div class="ssb-coord-tag ssb-coord-br">INTERFACE // SCI_RESEARCH</div>
-      </div>
-
-      <div class="sector-wrap">
-
-        <header class="sector-editorial-header">
-          <div class="seh-index-row">
-            <span class="sec-num">04 // CAPABILITIES</span>
-            <span class="sec-code">[ SKILL MATRIX // 001–004 ]</span>
-          </div>
-          <div class="seh-title-row">
-            <h2 class="seh-large-title">TECHNICAL SKILLS</h2>
-            <p class="seh-desc-lead">
-              SYSTEMS / 04 MODULES &mdash; Core programming languages, low-level systems logic, network architecture,
-              and applied model interaction.
-            </p>
-          </div>
-        </header>
-
-        <div class="skills-modern-grid" id="skillsMatrixContainer">
-
-          <div class="skill-item-card" tabindex="0">
-            <div class="sic-top-row">
-              <span class="sic-idx">01 // SCI_COMPUTE</span>
-              <span class="sic-status-pill"><span class="sic-pulse-dot"></span>ACTIVE [RUNTIME]</span>
-            </div>
-            <h3 class="sic-name">Python</h3>
-            <p class="sic-desc">Algorithmic scripting, numerical computing &amp; machine intelligence workflows.</p>
-            <div class="sic-bottom-telemetry">
-              <span class="sbt-sig">SIGNAL: OPTIMAL</span>
-              <span class="sbt-bar"><span class="sbt-fill"></span></span>
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Technical Rationale</span>
+              <p class="mc-spec-desc">Aligns track metadata with the exercise's actual lookup array implementation; passes bin/configlet lint, jq empty validation, and bats tests.</p>
             </div>
           </div>
+        </article>
 
-          <div class="skill-item-card" tabindex="0">
-            <div class="sic-top-row">
-              <span class="sic-idx">02 // LOW_LEVEL_SYS</span>
-              <span class="sic-status-pill"><span class="sic-pulse-dot"></span>ACTIVE [KERNEL]</span>
+        <!-- PR 4: R05-T037 (#81) -->
+        <article class="mc-gui-panel mc-pr-quest-card mc-reveal-pop">
+          <div class="mc-pr-top-bar">
+            <div class="mc-pr-title-group">
+              <span class="mc-task-pill">R05-T037</span>
+              <h3 class="mc-pr-heading">Add learner hints for isbn-verifier in instructions.append.md</h3>
             </div>
-            <h3 class="sic-name">C</h3>
-            <p class="sic-desc">Memory management, computational efficiency &amp; foundational systems logic.</p>
-            <div class="sic-bottom-telemetry">
-              <span class="sbt-sig">SIGNAL: OPTIMAL</span>
-              <span class="sbt-bar"><span class="sbt-fill"></span></span>
+            <a href="https://github.com/S-AI-Projects/bash/pull/81" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-emerald">
+              Open PR #81 ↗
+            </a>
+          </div>
+          <div class="mc-pr-slot-group">
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Code Modifications</span>
+              <p class="mc-spec-desc">Added structured hint subsections to isbn-verifier/.docs/instructions.append.md detailing hyphen stripping, length validation, and handling the 'X' check digit.</p>
+            </div>
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Technical Rationale</span>
+              Guides learners past regex partial-match pitfalls without leaking full solutions; verified with bin/configlet lint and confirmed 21/21 Bats tests pass.
             </div>
           </div>
+        </article>
 
-          <div class="skill-item-card" tabindex="0">
-            <div class="sic-top-row">
-              <span class="sic-idx">03 // COMM_PROTOCOL</span>
-              <span class="sic-status-pill"><span class="sic-pulse-dot"></span>ACTIVE [NETWORK]</span>
+        <!-- PR 5: R05-T036 (#80) -->
+        <article class="mc-gui-panel mc-pr-quest-card mc-reveal-pop">
+          <div class="mc-pr-top-bar">
+            <div class="mc-pr-title-group">
+              <span class="mc-task-pill">R05-T036</span>
+              <h3 class="mc-pr-heading">Add approaches and performance comparisons for raindrops</h3>
             </div>
-            <h3 class="sic-name">Networking</h3>
-            <p class="sic-desc">Distributed architectures, socket communication &amp; packet routing protocols.</p>
-            <div class="sic-bottom-telemetry">
-              <span class="sbt-sig">SIGNAL: OPTIMAL</span>
-              <span class="sbt-bar"><span class="sbt-fill"></span></span>
+            <a href="https://github.com/S-AI-Projects/bash/pull/80" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-emerald">
+              Open PR #80 ↗
+            </a>
+          </div>
+          <div class="mc-pr-slot-group">
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Code Modifications</span>
+              <p class="mc-spec-desc">Created raindrops/.approaches/introduction.md, string-concatenation/content.md, and array/content.md with runnable code snippets and performance trade-off analysis.</p>
+            </div>
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Technical Rationale</span>
+              Educates students on string appending vs. declare -A lookup overhead; verified all snippets pass 18/18 Bats tests with zero shellcheck warnings.
             </div>
           </div>
+        </article>
 
-          <div class="skill-item-card" tabindex="0">
-            <div class="sic-top-row">
-              <span class="sic-idx">04 // MODEL_INTERACTION</span>
-              <span class="sic-status-pill"><span class="sic-pulse-dot"></span>ACTIVE [INFERENCE]</span>
+        <!-- PR 6: R05-T035 (#79) -->
+        <article class="mc-gui-panel mc-pr-quest-card mc-reveal-pop">
+          <div class="mc-pr-top-bar">
+            <div class="mc-pr-title-group">
+              <span class="mc-task-pill">R05-T035</span>
+              <h3 class="mc-pr-heading">Optimize sieve example with indexed array implementation</h3>
             </div>
-            <h3 class="sic-name">Prompting</h3>
-            <p class="sic-desc">Context optimization, structured reasoning chains &amp; generative model alignment.</p>
-            <div class="sic-bottom-telemetry">
-              <span class="sbt-sig">SIGNAL: OPTIMAL</span>
-              <span class="sbt-bar"><span class="sbt-fill"></span></span>
+            <a href="https://github.com/S-AI-Projects/bash/pull/79" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-emerald">
+              Open PR #79 ↗
+            </a>
+          </div>
+          <div class="mc-pr-slot-group">
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Code Modifications</span>
+              <p class="mc-spec-desc">Replaced sieve/.meta/example.sh with an indexed array local -a is_prime sieve, added Hyperfine benchmark comparisons, and updated .meta/config.json.</p>
+            </div>
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Technical Rationale</span>
+              Eliminates redundant subshell and iteration overhead while maintaining strict compliance with set -o errexit -o nounset and passing shellcheck -o all.
             </div>
           </div>
+        </article>
 
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ----------------------------------------------------
-         05. EDUCATION: UNDERGRADUATE FOUNDATION
-         ---------------------------------------------------- -->
-    <section class="editorial-sector" id="education">
-      <div class="sector-wrap">
-
-        <header class="sector-editorial-header">
-          <div class="seh-index-row">
-            <span class="sec-num">05 // ACADEMIA</span>
-            <span class="sec-code">[ EDUCATION ]</span>
-          </div>
-          <div class="seh-title-row">
-            <h2 class="seh-large-title">UNDERGRADUATE EDUCATION</h2>
-            <p class="seh-desc-lead">
-              Formal foundations in computer science, algorithmic complexity, and machine learning.
-            </p>
-          </div>
-        </header>
-
-        <article class="education-editorial-card">
-          <div class="edu-split-row">
-
-            <div class="edu-left-col">
-              <span class="edu-tag-pill">UNDERGRADUATE PROGRAM</span>
-              <h3 class="edu-degree-title">Bachelor of Technology (B.Tech)</h3>
-              <div class="edu-spec-sub">Computer Science and Engineering (Specialization: AI &amp; ML)</div>
-              <div class="edu-timeline-sub">2024 — Present // First-Year Undergraduate</div>
+        <!-- PR 7: R05-T034 (#78) -->
+        <article class="mc-gui-panel mc-pr-quest-card mc-reveal-pop">
+          <div class="mc-pr-top-bar">
+            <div class="mc-pr-title-group">
+              <span class="mc-task-pill">R05-T034</span>
+              <h3 class="mc-pr-heading">Refactor satellite recursion scoping and style conformance</h3>
             </div>
-
-            <div class="edu-right-col">
-              <h4 class="edu-focus-header">Core Academic Focus Areas</h4>
-              <ul class="edu-focus-items" id="eduFocusItemsContainer">
-                <li>Data Structures &amp; Object-Oriented Design</li>
-                <li>Discrete Mathematics &amp; Computational Thinking</li>
-                <li>Foundations of Machine Learning &amp; Applied AI</li>
-                <li>Software Engineering Practices &amp; Version Control</li>
-              </ul>
+            <a href="https://github.com/S-AI-Projects/bash/pull/78" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-emerald">
+              Open PR #78 ↗
+            </a>
+          </div>
+          <div class="mc-pr-slot-group">
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Code Modifications</span>
+              <p class="mc-spec-desc">Refactored satellite/.meta/example.sh to use strict local variable scoping in recursive buildTree calls, explicit error guards, and Google Shell Style Guide formatting.</p>
             </div>
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Technical Rationale</span>
+              Prevents global variable state leakage during deep recursion trees; passes bin/validate_one_exercise and passes shellcheck -o all with zero disabled checks.
+            </div>
+          </div>
+        </article>
 
+        <!-- PR 8: R05-T033 (#77) -->
+        <article class="mc-gui-panel mc-pr-quest-card mc-reveal-pop">
+          <div class="mc-pr-top-bar">
+            <div class="mc-pr-title-group">
+              <span class="mc-task-pill">R05-T033</span>
+              <h3 class="mc-pr-heading">Add mutation testing harness and coverage tests for yacht</h3>
+            </div>
+            <a href="https://github.com/S-AI-Projects/bash/pull/77" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-emerald">
+              Open PR #77 ↗
+            </a>
+          </div>
+          <div class="mc-pr-slot-group">
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Code Modifications</span>
+              <p class="mc-spec-desc">Created yacht/.meta/make_mutants.sh and run_mutants.sh, and added an extra track-specific @test in yacht/.meta/template.j2.</p>
+            </div>
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Technical Rationale</span>
+              Catches mutant implementations passing full house when four-of-a-kind conditions hold, elevating mutant kill rate from 5/7 to 7/7 (100%); passes 30/30 Bats tests.
+            </div>
+          </div>
+        </article>
+
+        <!-- PR 9: R05-T032 (#76) -->
+        <article class="mc-gui-panel mc-pr-quest-card mc-reveal-pop">
+          <div class="mc-pr-top-bar">
+            <div class="mc-pr-title-group">
+              <span class="mc-task-pill">R05-T032</span>
+              <h3 class="mc-pr-heading">Implement Jinja2 test generator for simple-cipher</h3>
+            </div>
+            <a href="https://github.com/S-AI-Projects/bash/pull/76" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-emerald">
+              Open PR #76 ↗
+            </a>
+          </div>
+          <div class="mc-pr-slot-group">
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Code Modifications</span>
+              <p class="mc-spec-desc">Authored simple-cipher/.meta/template.j2 and regenerated simple_cipher.bats against problem-specifications canonical data (16 tests across encode, decode, and key generation).</p>
+            </div>
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Technical Rationale</span>
+              Automates deterministic test suite maintenance from canonical problem specifications while preserving track-specific $BATS_RUN_SKIPPED guards.
+            </div>
+          </div>
+        </article>
+
+        <!-- PR 10: R05-T031 (#63) -->
+        <article class="mc-gui-panel mc-pr-quest-card mc-reveal-pop">
+          <div class="mc-pr-top-bar">
+            <div class="mc-pr-title-group">
+              <span class="mc-task-pill">R05-T031</span>
+              <h3 class="mc-pr-heading">Document excluded tests in phone-number tests.toml</h3>
+            </div>
+            <a href="https://github.com/S-AI-Projects/bash/pull/63" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-emerald">
+              Open PR #63 ↗
+            </a>
+          </div>
+          <div class="mc-pr-slot-group">
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Code Modifications</span>
+              <p class="mc-spec-desc">Updated phone-number/.meta/tests.toml to explicitly document 4 excluded canonical test cases with superseding UUID references.</p>
+            </div>
+            <div class="mc-sub-slot">
+              <span class="mc-spec-label">Technical Rationale</span>
+              Maintains full test provenance with canonical problem-specifications while preventing test duplication; verified with bin/validate_one_exercise.
+            </div>
           </div>
         </article>
 
       </div>
     </section>
 
-    <!-- ----------------------------------------------------
-         06. CONTACT: TRANSMISSION UPLINK
-         ---------------------------------------------------- -->
-    <section class="editorial-sector" id="contact">
-      <div class="sector-wrap">
+    <!-- ======================================================
+         SECTION 4: PROJECTS (#projects) — EVALUATOR SCANNABLE
+         ====================================================== -->
+    <section class="mc-section" id="projects" aria-labelledby="heading-projects">
+      <div class="mc-section-header">
+        <div class="mc-section-title-wrap">
+          <img src="assets/emerald.svg" class="mc-section-icon" alt="">
+          <h2 class="mc-section-title" id="heading-projects">Projects</h2>
+        </div>
+        <span class="mc-section-tag">BUILDS // AI, NLP &amp; SEARCH</span>
+      </div>
 
-        <header class="sector-editorial-header">
-          <div class="seh-index-row">
-            <span class="sec-num">06 // TRANSMISSION</span>
-            <span class="sec-code">[ UPLINK ]</span>
-          </div>
-          <div class="seh-title-row">
-            <h2 class="seh-large-title">ESTABLISH CONTACT</h2>
-            <p class="seh-desc-lead">
-              Direct communication channels for internship evaluators, recruiters, and engineering collaborators.
-            </p>
-          </div>
-        </header>
+      <p class="mc-section-subtitle">
+        AI criminal intelligence pipelines, client-side inference engines, and algorithmic graph search architectures.
+      </p>
 
-        <div class="contact-uplink-card">
-          <div class="cuc-split-layout">
+      <!-- Featured Projects Container -->
+      <div class="mc-projects-container">
 
-            <div class="cuc-left-info">
+        <!-- Flagship Project 1: Project Suraag (Full-Width Flagship) -->
+        <div class="mc-gui-panel mc-project-card mc-project-flagship mc-reveal-pop">
+          <div class="mc-project-top-row">
+            <div class="mc-project-title-group">
+              <span class="mc-project-index">[A]</span>
               <div>
-                <h3 class="cuc-headline">Let's build intelligent systems together.</h3>
-                <p class="cuc-body">
-                  I am actively seeking software engineering and AI/ML internship opportunities where I can contribute
-                  to meaningful engineering problems, learn from world-class teams, and apply computational rigor.
-                </p>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
+                  <h3 class="mc-project-title" style="margin-bottom: 0;">Project Suraag — AI Criminal Intelligence &amp; Knowledge-Graph Platform</h3>
+                  <span class="mc-flagship-badge">FLAGSHIP PROJECT // SIH 2026</span>
+                </div>
+                <p class="mc-project-tagline">Automated Case Report Entity Extraction &amp; Interactive Knowledge Graph Link Analysis</p>
               </div>
+            </div>
+            <div class="mc-project-actions">
+              <a href="https://suraagai.vercel.app/" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-emerald">
+                Live Demo ↗
+              </a>
+            </div>
+          </div>
 
-              <div class="cuc-audience-note">
-                <span class="can-title">TARGET AUDIENCE</span>
-                <span class="can-text">Recruiters, engineering leaders &amp; technical mentors</span>
+          <div class="mc-flagship-slots-grid">
+            <div class="mc-slot">
+              <span class="mc-spec-label">Problem Statement</span>
+              <p class="mc-spec-desc">Investigative case records and unstructured intelligence reports are fragmented across disconnected documents, making multi-entity pattern discovery slow and error-prone.</p>
+            </div>
+
+            <div class="mc-slot">
+              <span class="mc-spec-label">Solution Architecture</span>
+              <p class="mc-spec-desc">End-to-end AI/NLP intelligence pipeline (built for Smart India Hackathon 2026 Problem Statement 189) that ingests unstructured reports, extracts entities and relationships, and maps them into an interactive visual knowledge graph for rapid investigative cross-referencing.</p>
+            </div>
+
+            <div class="mc-slot">
+              <span class="mc-spec-label">Individual Contribution</span>
+              <p class="mc-spec-desc">Co-architected the AI/NLP intelligence and knowledge-graph workflow, structured the system presentation/architecture, and deployed the interactive web application on Vercel.</p>
+            </div>
+          </div>
+
+          <div class="mc-tech-strip">
+            <span class="mc-tech-pill">AI / NLP Entity Extraction</span>
+            <span class="mc-tech-pill">Knowledge Graphs</span>
+            <span class="mc-tech-pill">Full-Stack Web</span>
+            <span class="mc-tech-pill">Vercel</span>
+          </div>
+        </div>
+
+        <!-- 2-Column Grid for Featured Projects B & C -->
+        <div class="mc-featured-projects">
+
+          <!-- Featured Project 2: LLM Perplexity Explorer -->
+          <div class="mc-gui-panel mc-project-card mc-reveal-pop">
+            <div class="mc-project-top-row">
+              <div class="mc-project-title-group">
+                <span class="mc-project-index">[B]</span>
+                <div>
+                  <h3 class="mc-project-title">LLM Perplexity Explorer</h3>
+                  <p class="mc-project-tagline">Client-Side Autoregressive Inference &amp; Perplexity Analysis Engine</p>
+                </div>
+              </div>
+              <div class="mc-project-actions">
+                <a href="https://llm3-explorer.vercel.app" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-emerald">
+                  Live Demo ↗
+                </a>
+                <a href="https://github.com/avbalotra/LLM-explorer" target="_blank" rel="noopener noreferrer" class="mc-btn">
+                  GitHub Repo ↗
+                </a>
               </div>
             </div>
 
-            <div class="cuc-right-channels">
+            <div class="mc-slot">
+              <span class="mc-spec-label">Problem Statement</span>
+              <p class="mc-spec-desc">Next-token probability distributions and sequence perplexity in autoregressive language models are difficult to inspect without local Python/GPU setups.</p>
+            </div>
 
-              <!-- 1-Click Copy Email Channel -->
-              <div class="direct-channel-card" id="copyEmailBtn" role="button" tabindex="0"
-                aria-label="Copy email address to clipboard">
-                <div class="dcc-info">
-                  <div class="dcc-icon-box">
-                    <svg class="dcc-svg" viewBox="0 0 24 24">
-                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                      <polyline points="22,6 12,13 2,6" />
-                    </svg>
-                  </div>
-                  <div class="dcc-text-col">
-                    <span class="dcc-lbl">DIRECT EMAIL (1-CLICK COPY)</span>
-                    <span class="dcc-val" id="contactEmailVal">atharavbalotra83@gmail.com</span>
-                  </div>
+            <div class="mc-slot">
+              <span class="mc-spec-label">Solution Architecture</span>
+              <p class="mc-spec-desc">Single-file client-side NLP visualization engine running quantized Xenova/distilgpt2 directly in the browser to compute real-time token probabilities and perplexity scores.</p>
+            </div>
+
+            <div class="mc-slot">
+              <span class="mc-spec-label">Individual Contribution</span>
+              <p class="mc-spec-desc">Designed the interactive interface, structured the client-side inference workflow, and deployed the production app to Vercel.</p>
+            </div>
+
+            <div class="mc-tech-strip">
+              <span class="mc-tech-pill">Transformers.js</span>
+              <span class="mc-tech-pill">DistilGPT-2</span>
+              <span class="mc-tech-pill">JavaScript</span>
+              <span class="mc-tech-pill">Vercel</span>
+            </div>
+          </div>
+
+          <!-- Featured Project 3: Mini Google 1998 (PageRank Search Engine) -->
+          <div class="mc-gui-panel mc-project-card mc-reveal-pop">
+            <div class="mc-project-top-row">
+              <div class="mc-project-title-group">
+                <span class="mc-project-index">[C]</span>
+                <div>
+                  <h3 class="mc-project-title">Mini Google 1998 — PageRank Search Engine</h3>
+                  <p class="mc-project-tagline">Original PageRank Link-Analysis Algorithm &amp; Search Engine Simulator</p>
                 </div>
-                <span class="dcc-action-badge">COPY ⎘</span>
               </div>
+              <div class="mc-project-actions">
+                <a href="https://mini-1-rosy.vercel.app" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-emerald">
+                  Live Demo ↗
+                </a>
+                <a href="https://github.com/avbalotra/mini-google" target="_blank" rel="noopener noreferrer" class="mc-btn">
+                  GitHub Repo ↗
+                </a>
+              </div>
+            </div>
 
-              <!-- Mail Client Direct Link -->
-              <a href="mailto:atharavbalotra83@gmail.com" class="direct-channel-card"
-                aria-label="Send direct message via email client">
-                <div class="dcc-info">
-                  <div class="dcc-icon-box">
-                    <svg class="dcc-svg" viewBox="0 0 24 24">
-                      <line x1="22" y1="2" x2="11" y2="13" />
-                      <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                    </svg>
-                  </div>
-                  <div class="dcc-text-col">
-                    <span class="dcc-lbl">MAIL CLIENT</span>
-                    <span class="dcc-val">Send Message Directly</span>
-                  </div>
-                </div>
-                <span class="dcc-action-badge">&rarr;</span>
-              </a>
+            <div class="mc-slot">
+              <span class="mc-spec-label">Problem Statement</span>
+              <p class="mc-spec-desc">Pure keyword-frequency ranking is vulnerable to term stuffing and fails to measure link authority across connected web documents.</p>
+            </div>
 
-              <!-- GitHub Profile -->
-              <a href="https://github.com/avbalotra" target="_blank" rel="noopener noreferrer"
-                class="direct-channel-card" aria-label="Visit Atharav Balotra GitHub profile">
-                <div class="dcc-info">
-                  <div class="dcc-icon-box">
-                    <svg class="dcc-svg" viewBox="0 0 24 24">
-                      <path
-                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                    </svg>
-                  </div>
-                  <div class="dcc-text-col">
-                    <span class="dcc-lbl">SOURCE REPOSITORY</span>
-                    <span class="dcc-val">github.com/avbalotra</span>
-                  </div>
-                </div>
-                <span class="dcc-action-badge">&nearr;</span>
-              </a>
+            <div class="mc-slot">
+              <span class="mc-spec-label">Solution Architecture</span>
+              <p class="mc-spec-desc">Interactive information-retrieval lab comparing 1997 keyword-frequency ranking side-by-side against the 1998 Random Surfer PageRank algorithm (d = 0.85) with live graph inspection.</p>
+            </div>
 
-              <!-- LinkedIn Profile -->
-              <a href="https://www.linkedin.com/in/atharav-balotra-5058a7336" target="_blank" rel="noopener noreferrer"
-                class="direct-channel-card" aria-label="Visit Atharav Balotra LinkedIn profile">
-                <div class="dcc-info">
-                  <div class="dcc-icon-box">
-                    <svg class="dcc-svg" viewBox="0 0 24 24">
-                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                      <rect x="2" y="9" width="4" height="12" />
-                      <circle cx="4" cy="4" r="2" />
-                    </svg>
-                  </div>
-                  <div class="dcc-text-col">
-                    <span class="dcc-lbl">PROFESSIONAL NETWORK</span>
-                    <span class="dcc-val">linkedin.com/in/atharav-balotra</span>
-                  </div>
-                </div>
-                <span class="dcc-action-badge">&nearr;</span>
-              </a>
+            <div class="mc-slot">
+              <span class="mc-spec-label">Individual Contribution</span>
+              <p class="mc-spec-desc">Implemented the ranking comparison interface, link-graph test cases, documentation, and Vercel deployment.</p>
+            </div>
 
+            <div class="mc-tech-strip">
+              <span class="mc-tech-pill">PageRank Algorithm</span>
+              <span class="mc-tech-pill">Graph Ranking</span>
+              <span class="mc-tech-pill">JavaScript</span>
+              <span class="mc-tech-pill">Vercel</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Additional Deployed Web Apps Strip (Root URLs Only) -->
+      <div style="margin-top: 10px;">
+        <span class="mc-badge mc-badge-gold">ADDITIONAL DEPLOYED WEB APPLICATIONS</span>
+      </div>
+
+      <div class="mc-deployed-strip">
+        
+        <!-- App 1: Pitstop AI -->
+        <a href="https://pitstop-pulse-car-care.lovable.app" target="_blank" rel="noopener noreferrer" class="mc-gui-panel mc-deployed-card mc-reveal-pop">
+          <span class="mc-deployed-name">Pitstop AI</span>
+          <p class="mc-deployed-desc">Automated vehicle telemetry diagnostics, maintenance schedules, and servicing intelligence.</p>
+          <span class="mc-deployed-link-label">Visit Deployment ↗</span>
+        </a>
+
+        <!-- App 2: CinAI Studios -->
+        <a href="https://cinaistudios.lovable.app" target="_blank" rel="noopener noreferrer" class="mc-gui-panel mc-deployed-card mc-reveal-pop">
+          <span class="mc-deployed-name">CinAI Studios</span>
+          <p class="mc-deployed-desc">Automated video clip sequencing, script generation, and short-form video creation platform.</p>
+          <span class="mc-deployed-link-label">Visit Deployment ↗</span>
+        </a>
+
+        <!-- App 3: PennyWise Finance -->
+        <a href="https://pennywise-finances.lovable.app" target="_blank" rel="noopener noreferrer" class="mc-gui-panel mc-deployed-card mc-reveal-pop">
+          <span class="mc-deployed-name">PennyWise Finance</span>
+          <p class="mc-deployed-desc">Personal expense budgeting tracker with category breakdown analytics and saving targets.</p>
+          <span class="mc-deployed-link-label">Visit Deployment ↗</span>
+        </a>
+
+        <!-- App 4: Matrix Aesthetics -->
+        <a href="https://matrix-aesthetics.lovable.app" target="_blank" rel="noopener noreferrer" class="mc-gui-panel mc-deployed-card mc-reveal-pop">
+          <span class="mc-deployed-name">Matrix Aesthetics</span>
+          <p class="mc-deployed-desc">Data-driven workout split logger and progressive overload tracking web application.</p>
+          <span class="mc-deployed-link-label">Visit Deployment ↗</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 5: EDUCATION & ACHIEVEMENTS (#education)
+         ====================================================== -->
+    <section class="mc-section" id="education" aria-labelledby="heading-education">
+      <div class="mc-section-header">
+        <div class="mc-section-title-wrap">
+          <img src="assets/grass-block.svg" class="mc-section-icon" alt="">
+          <h2 class="mc-section-title" id="heading-education">Education &amp; Achievements</h2>
+        </div>
+        <span class="mc-section-tag">CREDENTIALS // ACADEMIC &amp; INDUSTRY</span>
+      </div>
+
+      <div class="mc-edu-achieve-grid">
+        
+        <!-- Left Card — Degree Curriculum -->
+        <div class="mc-gui-panel mc-reveal-pop">
+          <span class="mc-badge mc-badge-gold" style="margin-bottom: 14px;">DEGREE CURRICULUM</span>
+          <div class="mc-slot" style="margin-top: 8px;">
+            <div class="mc-timeline-item">
+              <span class="mc-timeline-date">2026 – 2030 · EXPECTED MAY 2030</span>
+              <h3 class="mc-timeline-degree">Bachelor of Technology (B.Tech) in Computer Science &amp; Artificial Intelligence</h3>
+              <p class="mc-timeline-school">Newton School of Technology, Ajeenkya DY Patil University (Pune, India)</p>
+              <p style="font-size: 0.92rem; color: var(--mc-text-secondary); margin-top: 8px; line-height: 1.6;">
+                Focusing on systems programming (Python, C), algorithmic complexity, professional networking, and applied AI workflows.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card — Experience, Hackathons & Achievements -->
+        <div class="mc-gui-panel mc-reveal-pop">
+          <span class="mc-badge mc-badge-emerald" style="margin-bottom: 14px;">EXPERIENCE, HACKATHONS &amp; ACHIEVEMENTS</span>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
+
+            <!-- Item 1: Founding Intern — Kixar -->
+            <div class="mc-experience-item">
+              <div class="mc-experience-header">
+                <h4 class="mc-experience-title">Founding Intern — Kixar</h4>
+                <span class="mc-experience-date">2026 – Present</span>
+              </div>
+              <p class="mc-experience-desc">Contributing as a Founding Intern at Kixar, building product workflows, rapid prototypes, and early-stage engineering operations.</p>
+              <div class="mc-experience-meta">
+                <span class="mc-badge mc-badge-emerald" style="font-size: 0.70rem; padding: 2px 8px;">Active Internship · Startup Founding Team</span>
+              </div>
+            </div>
+
+            <!-- Item 2: Smart India Hackathon (SIH) 2026 -->
+            <div class="mc-experience-item">
+              <div class="mc-experience-header">
+                <h4 class="mc-experience-title">Smart India Hackathon (SIH) 2026 — Problem Statement 189</h4>
+                <span class="mc-experience-date">August 2026</span>
+              </div>
+              <p class="mc-experience-desc">Designed and deployed an AI/NLP criminal intelligence and knowledge-graph pipeline for automated entity linking.</p>
+              <div class="mc-experience-meta">
+                <a href="https://suraagai.vercel.app/" target="_blank" rel="noopener noreferrer" class="mc-achieve-link">
+                  Project Suraag Deployment ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- Item 3: Open-Source Contributor — S&AI-Projects -->
+            <div class="mc-experience-item">
+              <div class="mc-experience-header">
+                <h4 class="mc-experience-title">Open-Source Contributor — S&amp;AI-Projects (<code>bash</code> track)</h4>
+                <span class="mc-experience-date">November 2026</span>
+              </div>
+              <p class="mc-experience-desc">Authored 10 tested pull requests (<code>R05-T031</code> to <code>R05-T040</code>) covering Bash exercises, mutation testing, and Jinja2 test generation.</p>
+              <div class="mc-experience-meta">
+                <a href="https://github.com/S-AI-Projects/bash/pulls?q=is%3Apr+author%3Aavbalotra" target="_blank" rel="noopener noreferrer" class="mc-achieve-link">
+                  10 Verified PRs ↗
+                </a>
+              </div>
             </div>
 
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 6: CONTACT (#contact) — HUD TERMINAL
+         ====================================================== -->
+    <section class="mc-section" id="contact" aria-labelledby="heading-contact">
+      <div class="mc-section-header">
+        <div class="mc-section-title-wrap">
+          <img src="assets/emerald.svg" class="mc-section-icon" alt="">
+          <h2 class="mc-section-title" id="heading-contact">Contact</h2>
+        </div>
+        <span class="mc-section-tag">COMMUNICATION // DIRECT</span>
+      </div>
+
+      <div class="mc-gui-panel mc-contact-panel mc-reveal-pop">
+        <div>
+          <span class="mc-badge mc-badge-emerald" style="margin-bottom: 8px;">COMMUNICATION LINK ACTIVE</span>
+          <p style="font-size: 1.02rem; color: var(--mc-text-secondary); line-height: 1.65; margin-top: 8px;">
+            Currently seeking software engineering, systems infrastructure, and AI automation internships for Summer and Fall 2026. Reach out directly for collaboration, repository queries, or technical interviews.
+          </p>
+        </div>
+
+        <div class="mc-contact-links-grid">
+          
+          <!-- Email with 1-Click Copy -->
+          <div class="mc-slot mc-contact-card" style="cursor: pointer;" id="copyEmailCard" role="button" tabindex="0" title="Click to copy email address">
+            <span class="mc-contact-type">Direct Email (Click to copy)</span>
+            <span class="mc-contact-value" id="emailDisplay">atharavbalotra08@gmail.com</span>
+            <span style="font-size: 0.82rem; color: var(--mc-emerald); margin-top: 6px; font-weight: 600;">[ Copy to Clipboard ↗ ]</span>
+          </div>
+
+          <!-- GitHub Profile -->
+          <a href="https://github.com/avbalotra" target="_blank" rel="noopener noreferrer" class="mc-slot mc-contact-card">
+            <span class="mc-contact-type">GitHub Profile</span>
+            <span class="mc-contact-value">github.com/avbalotra</span>
+            <span style="font-size: 0.82rem; color: var(--mc-emerald); margin-top: 6px; font-weight: 600;">[ Open Profile ↗ ]</span>
+          </a>
+
+          <!-- LinkedIn Profile -->
+          <a href="https://www.linkedin.com/in/atharav-balotra" target="_blank" rel="noopener noreferrer" class="mc-slot mc-contact-card">
+            <span class="mc-contact-type">LinkedIn Network</span>
+            <span class="mc-contact-value">linkedin.com/in/atharav-balotra</span>
+            <span style="font-size: 0.82rem; color: var(--mc-emerald); margin-top: 6px; font-weight: 600;">[ Connect ↗ ]</span>
+          </a>
+
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Interactive Clipboard Toast -->
-  <div class="cyber-toast" id="copyToast" role="status" aria-live="polite">
-    <span class="toast-dot"></span>
-    <span class="toast-msg">EMAIL COPIED TO CLIPBOARD // ATHARAVBALOTRA83@GMAIL.COM</span>
-  </div>
-
   <!-- ========================================================
-       CREATIVE FOOTER
+       HUD FOOTER
        ======================================================== -->
-  <footer class="creative-footer">
-    <div class="footer-container">
-      <div class="footer-left">
-        <span class="footer-monogram">AB // 2025</span>
-        <span class="footer-statement">
-          ATHARAV BALOTRA &mdash; FIRST-YEAR CSE (AI/ML). CREATIVE DEVELOPER DIRECTION.
-        </span>
-      </div>
-      <div class="footer-right">
-        <a href="#hero" class="footer-back-top" aria-label="Return to top of page">
-          <span>INDEX // TOP</span>
-          <span>&uarr;</span>
-        </a>
-      </div>
-    </div>
+  <footer style="text-align: center; padding: 30px 16px 50px; color: var(--mc-text-muted); font-size: 0.86rem; line-height: 1.8;">
+    <p>Atharav Balotra · Frosted Glassmorphism &amp; Minecraft Daylight-Cycle Portfolio</p>
+    <p style="margin-top: 4px; color: var(--mc-emerald); font-weight: 500;">Built with Deterministic Web Standards · WCAG AAA High-Contrast Readability</p>
   </footer>
 
   <!-- ========================================================
-       SCRIPTS: DATA SOURCE MODULE & MOTION ARCHITECTURE
+       HUD TOAST NOTIFICATION (ITEM ACQUIRED)
        ======================================================== -->
-  <script src="portfolio-data.js"></script>
+  <div class="mc-toast" id="mcToast" role="alert" aria-live="polite">
+    <img src="assets/emerald.svg" width="18" height="18" alt="" aria-hidden="true">
+    <span id="mcToastMsg">Item Acquired: Email copied to clipboard!</span>
+  </div>
+
   <script src="script.js"></script>
 </body>
-
 </html>

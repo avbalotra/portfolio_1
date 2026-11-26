@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" shape-rendering="crispEdges">
+  <!-- Outline -->
+  <path d="M32 2 L62 18 L62 46 L32 62 L2 46 L2 18 Z" fill="#1B1B1B"/>
+  <!-- Top Face: Grass -->
+  <path d="M32 4 L58 18 L32 32 L6 18 Z" fill="#5E9D34"/>
+  <polygon points="32,4 40,8 32,12 24,8" fill="#7ED348"/>
+  <polygon points="44,10 52,14 44,18 36,14" fill="#4A8527"/>
+  <polygon points="12,14 20,18 12,22 4,18" fill="#7ED348"/>
+  <polygon points="24,16 32,20 24,24 16,20" fill="#4A8527"/>
+  <polygon points="36,22 44,26 36,30 28,26" fill="#7ED348"/>
+  <polygon points="48,22 56,26 48,30 40,26" fill="#4A8527"/>
+  <polygon points="20,24 28,28 20,32 12,28" fill="#7ED348"/>
+  <!-- Left Face: Dirt with Grass Fringe -->
+  <path d="M6 19 L32 33 L32 60 L6 46 Z" fill="#866043"/>
+  <!-- Dirt texture spots left -->
+  <polygon points="10,32 16,35 16,42 10,39" fill="#5C3E26"/>
+  <polygon points="20,38 26,41 26,48 20,45" fill="#5C3E26"/>
+  <polygon points="12,46 18,49 18,55 12,52" fill="#A0744F"/>
+  <polygon points="22,50 28,53 28,58 22,55" fill="#5C3E26"/>
+  <!-- Grass drip on left face -->
+  <path d="M6 19 L32 33 L32 39 L26 36 L26 40 L20 37 L20 35 L14 32 L14 36 L6 32 Z" fill="#4A8527"/>
+  <path d="M6 19 L32 33 L32 36 L28 34 L28 37 L22 34 L22 33 L16 30 L16 33 L6 28 Z" fill="#5E9D34"/>
+  <!-- Right Face: Shaded Dirt with Grass Fringe -->
+  <path d="M32 33 L58 19 L58 46 L32 60 Z" fill="#5C3E26"/>
+  <!-- Dirt texture spots right -->
+  <polygon points="38,35 44,32 44,39 38,42" fill="#402B19"/>
+  <polygon points="48,41 54,38 54,45 48,48" fill="#704E31"/>
+  <polygon points="36,48 42,45 42,52 36,55" fill="#402B19"/>
+  <!-- Grass drip on right face -->
+  <path d="M32 33 L58 19 L58 32 L50 36 L50 32 L44 35 L44 37 L38 34 L38 40 L32 37 Z" fill="#38681D"/>
+  <path d="M32 33 L58 19 L58 27 L52 30 L52 28 L46 31 L46 34 L40 31 L40 35 L32 34 Z" fill="#4A8527"/>
+</svg>
