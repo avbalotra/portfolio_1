@@ -646,6 +646,28 @@
 - Maintained 100% bit-for-bit parity between `index.html` and `portfolio.html` (`diff -u` returns 0).
 - Kept `portfolio-data.js` synchronized.
 
+---
+
+## 20. WORLDQUANT BRAIN RESEARCH CONSULTANT ENTRY ADDITION
+
+### 1. Section 05 Experience & Achievements Addition:
+- **Target Item:** Added Item 4 inside the right-hand "Experience, Hackathons & Achievements" card (`#education`).
+- **Added Content:**
+  - **Title:** `Research Consultant — WorldQuant BRAIN Program`
+  - **Date / Status:** `November 27, 2026 · Consultant Portal Access Granted`
+  - **Description:** `Admitted to the WorldQuant BRAIN Research Consultant Program (India) with Consultant Portal access to design, backtest, and submit statistical quantitative alpha expressions.`
+  - **Verification Link Pill:** `Verify on LinkedIn ↗` -> `https://www.linkedin.com/in/atharav-balotra`
+
+### 2. Complete Integrity & Parity Preservation:
+- **Preserved Existing Items:**
+  1. `Founding Intern — Kixar` (`2026 – Present`)
+  2. `Smart India Hackathon (SIH) 2026 — Project Suraag (Cleared 3 Evaluation Rounds · Final Results Awaited)` (`2026 · Finalist Track`)
+  3. `Open-Source Contributor — S&AI-Projects (bash track)` (`November 2026`, 10 PRs)
+- **Zero Style or Layout Regressions:** All smoked dark glassmorphism styling, spacing, and micro-interactions remain 100% intact.
+- **Bit-for-Bit Parity:** `diff -u index.html portfolio.html` returns 0 bytes.
+- **Data Sync:** Synchronized `portfolio-data.js` with the 4th achievement item.
+
+
 
 
 

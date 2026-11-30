@@ -221,6 +221,13 @@ const PORTFOLIO_DATA = {
         link: "https://github.com/S-AI-Projects/bash/pulls?q=is%3Apr+author%3Aavbalotra",
         linkLabel: "10 Verified PRs ↗",
         description: "Authored 10 tested pull requests (R05-T031 to R05-T040) covering Bash exercises, mutation testing, and Jinja2 test generation."
+      },
+      {
+        role: "Research Consultant — WorldQuant BRAIN Program",
+        period: "November 27, 2026 · Consultant Portal Access Granted",
+        link: "https://www.linkedin.com/in/atharav-balotra",
+        linkLabel: "Verify on LinkedIn ↗",
+        description: "Admitted to the WorldQuant BRAIN Research Consultant Program (India) with Consultant Portal access to design, backtest, and submit statistical quantitative alpha expressions."
       }
     ]
   },
