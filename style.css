@@ -369,17 +369,6 @@ body.mc-voxel-body {
   pointer-events: none;
 }
 
-/* Three.js 3D Voxel World Canvas (Fixed background, GPU-accelerated) */
-.mc-3d-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 2;
-  pointer-events: none;
-  outline: none;
-  display: block;
-}
 
 .mc-shader-backdrop {
   position: absolute;
@@ -956,55 +945,6 @@ body.mc-voxel-body {
   flex-shrink: 0;
 }
 
-/* 3D Fly Mode Toggle Button in HUD Navbar (Height: 30px, 11.5px Mono) */
-.mc-fly-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 30px;
-  padding: 0 10px;
-  box-sizing: border-box;
-  background-color: rgba(16, 185, 129, 0.14);
-  color: #34D399;
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-  outline: none;
-  transition: all 0.15s ease;
-  user-select: none;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.mc-fly-btn:hover {
-  background-color: rgba(16, 185, 129, 0.24);
-  border-color: #34D399;
-  color: #6EE7B7;
-  transform: translateY(-1px);
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
-}
-
-.mc-fly-btn:active {
-  transform: translateY(1px);
-}
-
-.mc-fly-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-}
-
-.mc-fly-icon svg {
-  width: 100%;
-  height: 100%;
-  stroke: currentColor;
-}
 
 /* Theme Toggle Button (AUTO / DAY / SUNSET / NIGHT - Height: 30px, 11.5px JetBrains Mono) */
 .mc-theme-btn {
@@ -1127,130 +1067,6 @@ body.mc-voxel-body {
   color: #FFFFFF;
 }
 
-/* ============================================================================
-   3D FLYTHROUGH HUD OVERLAY & FLIGHT MODE TRANSITIONS
-   ============================================================================ */
-.mc-fly-hud {
-  position: fixed;
-  top: 16px;
-  left: 50%;
-  transform: translateX(-50%) translateY(-40px);
-  z-index: 2000;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-  width: min(680px, calc(100% - 28px));
-}
-
-body.mc-fly-active .mc-fly-hud {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-  pointer-events: auto;
-}
-
-.mc-fly-hud-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: rgba(15, 18, 24, 0.88);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(74, 222, 128, 0.35);
-  border-radius: 999px;
-  padding: 6px 14px 6px 8px;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5);
-}
-
-.mc-fly-exit-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 14px;
-  background: rgba(239, 68, 68, 0.16);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #FCA5A5;
-  border-radius: 999px;
-  font-family: var(--font-heading);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  white-space: nowrap;
-}
-
-.mc-fly-exit-btn:hover {
-  background: rgba(239, 68, 68, 0.3);
-  border-color: #EF4444;
-  color: #FFFFFF;
-  transform: translateY(-1px);
-}
-
-.mc-fly-exit-icon {
-  font-size: 0.85rem;
-  font-weight: 800;
-}
-
-.mc-fly-controls-badge {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--mc-text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.mc-fly-bullet {
-  color: rgba(255, 255, 255, 0.25);
-}
-
-/* Body Fly Mode Active Transitions */
-body.mc-fly-active .mc-container,
-body.mc-fly-active footer,
-body.mc-fly-active .mc-hud-header,
-body.mc-fly-active .mc-corner-leaves,
-body.mc-fly-active .mc-pixel-clouds {
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transform: translateY(24px) !important;
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-body.mc-fly-active .mc-shader-backdrop {
-  opacity: 0.20 !important;
-  transition: opacity 0.5s ease;
-}
-
-body.mc-fly-active .mc-3d-canvas {
-  pointer-events: auto;
-  cursor: grab;
-}
-
-body.mc-fly-active .mc-3d-canvas:active {
-  cursor: grabbing;
-}
-
-@media (max-width: 600px) {
-  .mc-fly-controls-badge {
-    font-size: 0.65rem;
-    gap: 5px;
-  }
-}
-
-@media (max-width: 440px) {
-  .mc-fly-label {
-    display: none;
-  }
-  .mc-fly-btn {
-    padding: 0 8px;
-  }
-}
 
 /* ----------------------------------------------------------------------------
    5. CONTAINER & SECTION LAYOUT

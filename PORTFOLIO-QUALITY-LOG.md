@@ -591,6 +591,43 @@
 - `@media (prefers-reduced-motion: reduce)` automatically halts continuous camera motion and renders on scroll only.
 - Bit-for-bit parity maintained between `index.html` and `portfolio.html` (`diff -u` returns 0).
 
+---
+
+## 18. REMOVAL OF THREE.JS 3D VOXEL ENGINE & RESTORATION OF 2D DAYLIGHT SKY
+
+### 1. Complete Decoupling of Three.js & 3D Fly Mode:
+- **HTML Cleanup (`index.html` & `portfolio.html`):**
+  - Removed `<canvas id="mc3dCanvas" class="mc-3d-canvas"></canvas>` from `.mc-atmosphere-layer`.
+  - Removed `3D FLY` button (`#mcFlyBtn`) from top navigation utility group.
+  - Removed full-screen overlay flight HUD (`#mcFlyHud`, `#mcFlyExitBtn`, `.mc-fly-controls-badge`).
+  - Removed Three.js script import (`<script src="assets/three.min.js"></script>`).
+  - Deleted vendor binary asset file `assets/three.min.js`.
+- **CSS Cleanup (`style.css`):**
+  - Removed all `.mc-3d-canvas` rules.
+  - Removed all `.mc-fly-btn`, `.mc-fly-icon`, `.mc-fly-hud`, `.mc-fly-exit-btn`, `.mc-fly-controls-badge` classes and `@media` queries.
+  - Removed all `body.mc-fly-active` transition overrides.
+- **JavaScript Engine Cleanup (`script.js`):**
+  - Removed `window.sync3DVoxelTheme` hook in `applyDaylightTheme`.
+  - Removed the entire `init3DVoxelEngine` function (~470 lines: scene, camera, renderer, procedural terrain generation, tree placement, floating islands, particles, CatmullRomCurve3 spline flight path, mouse steering, render loop, and resize handlers).
+  - Removed `init3DVoxelEngine();` call from the bootstrap sequence.
+
+### 2. Restored 2D Atmosphere & Daylight Motion Graphics:
+- **Fixed Multi-Layer 2D Sky:**
+  - Shader landscape backdrop image (`assets/shader-landscape.svg`).
+  - Sky tint overlays and horizon terracotta glow (`.mc-sky-tint-overlay`, `.mc-vignette-overlay`, `.mc-horizon-glow`).
+  - Celestial vault (`#mcCelestialVault`) featuring time-aware pixel Sun (`#mcSunBlock`), volumetric god-rays (`.mc-sun-godrays`), glowing crescent Moon (`#mcMoonBlock`), and 42 twinkling pixel stars (`.mc-pixel-star`).
+  - Ambient particle system: 28 falling oak pixel leaves canvas (`#mcLeavesCanvas`).
+- **Slim Single-Row Top Navigation Bar:**
+  - Streamlined 48px height with `ATHARAV.DEV` monogram, 6 center navigation tabs (`About`, `Skills`, `S&AI PRs`, `Projects`, `Education`, `Contact`), and right-aligned compact `AUTO (NIGHT / DAY)` theme switcher pill.
+  - Clean breathing room above Section 01 "About Me".
+
+### 3. Verification & Bit-for-Bit Integrity:
+- **Zero Regressions:** All 6 sections, 10 real S&AI PRs (`#104`–`#63`), 3 featured projects (Project Suraag, LLM Perplexity Explorer, Mini Google 1998), 4 deployed web apps, education records, and contact options are 100% intact.
+- **Parity Check:** `diff -u index.html portfolio.html` returns 0 bytes (exact mirror).
+- **Zero Residual Tokens:** `grep -rnE "three\.min|mc3d|mcFly|mc-fly" .` returns zero matches in HTML, CSS, and JS.
+- **JavaScript Verification:** `node -c script.js` exits with 0 errors.
+
+
 
 
 

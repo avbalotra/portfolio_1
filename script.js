@@ -120,10 +120,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.setAttribute('data-theme', effectiveTheme);
     document.documentElement.setAttribute('data-theme-mode', mode);
 
-    if (window.sync3DVoxelTheme) {
-      window.sync3DVoxelTheme(effectiveTheme);
-    }
-
     // Celestial Sun, Volumetric Sunlight Rays, and Moon Real-Time Arc Engine
     const timeVal = now.getHours() + now.getMinutes() / 60;
     if (mode === 'auto') {
@@ -1549,5 +1545,4 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroGrassBlock();
   initClickXPBurst();
   initStatusCycler();
-  init3DVoxelEngine();
 });

@@ -49,7 +49,6 @@
        ATMOSPHERIC SHADER-LANDSCAPE BACKDROP & CELESTIAL SKY
        ======================================================== -->
   <div class="mc-atmosphere-layer" aria-hidden="true">
-    <canvas id="mc3dCanvas" class="mc-3d-canvas"></canvas>
     <img src="assets/shader-landscape.svg" class="mc-shader-backdrop" alt="Shader Landscape Backdrop">
 
     <!-- Live Day/Sunset/Night Gradient Tint -->
@@ -177,16 +176,6 @@
 
       <!-- Right HUD Utilities -->
       <div class="mc-hud-utilities">
-        <!-- Interactive 3D Fly Mode Toggle -->
-        <button class="mc-fly-btn" id="mcFlyBtn" aria-label="Toggle 3D Minecraft Voxel Flythrough Mode" title="Enter Interactive 3D Overworld Flythrough">
-          <span class="mc-fly-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z"/>
-            </svg>
-          </span>
-          <span class="mc-fly-label">3D FLY</span>
-        </button>
-
         <!-- Continuous Daylight Cycle & Manual Override Switcher -->
         <button class="mc-theme-btn" id="mcThemeBtn" aria-label="Toggle Minecraft Daylight Cycle theme" title="Cycle Theme Mode (AUTO / DAY / SUNSET / NIGHT)">
           <span class="mc-theme-icon" id="mcThemeIcon" aria-hidden="true">
@@ -221,25 +210,6 @@
       </ul>
     </div>
   </header>
-
-  <!-- ========================================================
-       3D FLYTHROUGH HUD OVERLAY (ACTIVE IN 3D FLY MODE)
-       ======================================================== -->
-  <aside class="mc-fly-hud" id="mcFlyHud" aria-hidden="true">
-    <div class="mc-fly-hud-inner">
-      <button class="mc-fly-exit-btn" id="mcFlyExitBtn" aria-label="Exit 3D Flythrough Mode">
-        <span class="mc-fly-exit-icon" aria-hidden="true">✕</span>
-        <span>Exit 3D Flythrough</span>
-      </button>
-      <div class="mc-fly-controls-badge">
-        <span>🖱️ Move mouse to steer</span>
-        <span class="mc-fly-bullet">·</span>
-        <span>📜 Scroll or auto-glide</span>
-        <span class="mc-fly-bullet">·</span>
-        <span>[ESC] to exit</span>
-      </div>
-    </div>
-  </aside>
 
   <!-- ========================================================
        MAIN CONTENT CONTAINER
@@ -1050,7 +1020,6 @@
     <span id="mcToastMsg">Item Acquired: Email copied to clipboard!</span>
   </div>
 
-  <script src="assets/three.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
