@@ -209,11 +209,11 @@ const PORTFOLIO_DATA = {
         description: "Contributing as a Founding Intern at Kixar, building product workflows, rapid prototypes, and early-stage engineering operations."
       },
       {
-        role: "Smart India Hackathon (SIH) 2026 — Problem Statement 189",
-        period: "August 2026",
+        role: "Smart India Hackathon (SIH) 2026 — Project Suraag (Cleared 3 Evaluation Rounds · Final Results Awaited)",
+        period: "2026 · Finalist Track (Awaiting Final Results)",
         link: "https://suraagai.vercel.app/",
-        linkLabel: "Project Suraag Deployment ↗",
-        description: "Designed and deployed an AI/NLP criminal intelligence and knowledge-graph pipeline for automated entity linking."
+        linkLabel: "Suraag AI Live Deployment ↗",
+        description: "Participated in Smart India Hackathon 2026 with Suraag AI, successfully advancing through three evaluation levels with our AI/NLP criminal intelligence and knowledge-graph link analysis platform; currently awaiting final national results."
       },
       {
         role: "Open-Source Contributor — S&AI-Projects (bash track)",

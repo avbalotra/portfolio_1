@@ -627,6 +627,26 @@
 - **Zero Residual Tokens:** `grep -rnE "three\.min|mc3d|mcFly|mc-fly" .` returns zero matches in HTML, CSS, and JS.
 - **JavaScript Verification:** `node -c script.js` exits with 0 errors.
 
+---
+
+## 19. SMART INDIA HACKATHON (SIH) 2026 STATUS REFINEMENT
+
+### 1. Section 05 Experience & Achievements Update:
+- **Target Item:** Smart India Hackathon (SIH) 2026 entry inside the right-hand "Experience, Hackathons & Achievements" card (`#education`).
+- **Updated Content:**
+  - **Title:** `Smart India Hackathon (SIH) 2026 — Project Suraag (Cleared 3 Evaluation Rounds · Final Results Awaited)`
+  - **Date / Status:** `2026 · Finalist Track (Awaiting Final Results)`
+  - **Description:** `Participated in Smart India Hackathon 2026 with Suraag AI, successfully advancing through three evaluation levels with our AI/NLP criminal intelligence and knowledge-graph link analysis platform; currently awaiting final national results.`
+  - **Verification Link Pill:** `Suraag AI Live Deployment ↗` -> `https://suraagai.vercel.app/`
+
+### 2. Preservation of Neighboring Items & Structure:
+- Preserved **Founding Intern — Kixar** (`2026 – Present`, `Active Internship · Startup Founding Team`).
+- Preserved **Open-Source Contributor — S&AI-Projects (bash track)** (`November 2026`, 10 pull requests `R05-T031` to `R05-T040`).
+- Preserved left column "Newton School of Technology, ADYPU — B.Tech in CS & AI/ML" card and coursework tags.
+- Maintained 100% bit-for-bit parity between `index.html` and `portfolio.html` (`diff -u` returns 0).
+- Kept `portfolio-data.js` synchronized.
+
+
 
 
 
