@@ -120,6 +120,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.setAttribute('data-theme', effectiveTheme);
     document.documentElement.setAttribute('data-theme-mode', mode);
 
+    if (window.sync3DVoxelTheme) {
+      window.sync3DVoxelTheme(effectiveTheme);
+    }
+
     // Celestial Sun, Volumetric Sunlight Rays, and Moon Real-Time Arc Engine
     const timeVal = now.getHours() + now.getMinutes() / 60;
     if (mode === 'auto') {
@@ -895,6 +899,642 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   /* --------------------------------------------------------------------------
+     12. INTERACTIVE HERO GRASS BLOCK (3D CURSOR TILT & SPRING SPIN)
+     -------------------------------------------------------------------------- */
+  const initHeroGrassBlock = () => {
+    const emblem = document.getElementById('mcHeroEmblem');
+    const wrap = document.getElementById('mcHeroEmblemWrap');
+    if (!emblem || !wrap) return;
+
+    let isSpinning = false;
+
+    if (!prefersReducedMotion && window.innerWidth >= 820) {
+      const onMouseMove = (e) => {
+        if (isSpinning) return;
+        const rect = wrap.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        const deltaX = (e.clientX - centerX) / (rect.width * 1.5);
+        const deltaY = (e.clientY - centerY) / (rect.height * 1.5);
+
+        const clampedX = Math.max(-1, Math.min(1, deltaX));
+        const clampedY = Math.max(-1, Math.min(1, deltaY));
+
+        const tiltX = clampedY * -12;
+        const tiltY = clampedX * 12;
+
+        emblem.style.transform = `perspective(400px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) scale(1.08)`;
+      };
+
+      const onMouseLeave = () => {
+        if (isSpinning) return;
+        emblem.style.transform = '';
+      };
+
+      wrap.addEventListener('mousemove', onMouseMove);
+      wrap.addEventListener('mouseleave', onMouseLeave);
+    }
+
+    const triggerSpin = (e) => {
+      isSpinning = true;
+      emblem.style.transform = '';
+      emblem.classList.remove('spinning');
+      void emblem.offsetWidth; // force reflow
+      emblem.classList.add('spinning');
+
+      const rect = emblem.getBoundingClientRect();
+      const burstX = e.clientX || (rect.left + rect.width / 2);
+      const burstY = e.clientY || (rect.top + rect.height / 2);
+      spawnXPBurst(burstX, burstY, 6);
+
+      setTimeout(() => {
+        isSpinning = false;
+        emblem.classList.remove('spinning');
+      }, 620);
+    };
+
+    emblem.addEventListener('click', triggerSpin);
+    emblem.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerSpin(e);
+      }
+    });
+  };
+
+  /* --------------------------------------------------------------------------
+     13. CLICK XP ORB BURST (5-7 GLOWING PIXEL ORBS)
+     -------------------------------------------------------------------------- */
+  const spawnXPBurst = (x, y, count) => {
+    if (prefersReducedMotion) return;
+    const numOrbs = count || (Math.floor(Math.random() * 3) + 5); // 5–7 orbs
+    const colors = [
+      { bg: '#4ADE80', glow: 'rgba(74, 222, 128, 0.9)' },
+      { bg: '#22C55E', glow: 'rgba(34, 197, 94, 0.9)' },
+      { bg: '#FACC15', glow: 'rgba(250, 204, 21, 0.9)' },
+      { bg: '#FEF08A', glow: 'rgba(254, 240, 138, 0.95)' }
+    ];
+
+    for (let i = 0; i < numOrbs; i++) {
+      const orb = document.createElement('div');
+      orb.className = 'mc-xp-orb-particle';
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const size = Math.floor(Math.random() * 4) + 6; // 6px to 9px
+
+      const angle = (Math.PI * 2 * i) / numOrbs + (Math.random() - 0.5) * 0.6;
+      const distance = Math.random() * 28 + 16;
+      const txMid = Math.cos(angle) * distance;
+      const tyMid = Math.sin(angle) * distance - (Math.random() * 18 + 12);
+
+      const txEnd = txMid + (Math.random() - 0.5) * 24;
+      const tyEnd = tyMid - (Math.random() * 50 + 35); // float upward
+
+      orb.style.width = `${size}px`;
+      orb.style.height = `${size}px`;
+      orb.style.left = `${x}px`;
+      orb.style.top = `${y}px`;
+      orb.style.backgroundColor = color.bg;
+      orb.style.boxShadow = `0 0 8px ${color.glow}, inset 0 0 2px #FFFFFF`;
+      orb.style.setProperty('--tx-mid', `${txMid.toFixed(1)}px`);
+      orb.style.setProperty('--ty-mid', `${tyMid.toFixed(1)}px`);
+      orb.style.setProperty('--tx-end', `${txEnd.toFixed(1)}px`);
+      orb.style.setProperty('--ty-end', `${tyEnd.toFixed(1)}px`);
+
+      document.body.appendChild(orb);
+
+      setTimeout(() => {
+        orb.remove();
+      }, 720);
+    }
+  };
+
+  const initClickXPBurst = () => {
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest(
+        'a[target="_blank"], .mc-btn, .mc-project-btn, .mc-skill-link-pill, .mc-achieve-link, .mc-deployed-link, .mc-contact-card'
+      );
+      if (!target) return;
+
+      let clickX = e.clientX;
+      let clickY = e.clientY;
+
+      if (!clickX && !clickY) {
+        const rect = target.getBoundingClientRect();
+        clickX = rect.left + rect.width / 2;
+        clickY = rect.top + rect.height / 2;
+      }
+
+      spawnXPBurst(clickX, clickY);
+    }, { passive: true });
+  };
+
+  /* --------------------------------------------------------------------------
+     14. LIVE STATUS CYCLER PILL (CROSS-FADES EVERY 3.5S)
+     -------------------------------------------------------------------------- */
+  const initStatusCycler = () => {
+    const statusText = document.getElementById('mcStatusText');
+    if (!statusText) return;
+
+    const statuses = [
+      'Founding Intern @ Kixar',
+      '10 Verified S&AI PRs',
+      'Building AI & Full-Stack Apps'
+    ];
+
+    let currentIndex = 0;
+
+    setInterval(() => {
+      if (document.hidden) return;
+      currentIndex = (currentIndex + 1) % statuses.length;
+      const nextStatus = statuses[currentIndex];
+
+      if (prefersReducedMotion) {
+        statusText.textContent = nextStatus;
+        return;
+      }
+
+      statusText.classList.add('fading-out');
+
+      setTimeout(() => {
+        statusText.textContent = nextStatus;
+        statusText.classList.remove('fading-out');
+        statusText.classList.add('fading-in-prep');
+
+        void statusText.offsetWidth; // trigger reflow
+        statusText.classList.remove('fading-in-prep');
+      }, 350);
+    }, 3500);
+  };
+
+  /* --------------------------------------------------------------------------
+     15. THREE.JS 3D MINECRAFT VOXEL WORLD ENGINE & FLYTHROUGH
+     -------------------------------------------------------------------------- */
+  const init3DVoxelEngine = () => {
+    const canvas = document.getElementById('mc3dCanvas');
+    if (!canvas || typeof THREE === 'undefined') return;
+
+    // 1. Scene, Camera, Renderer Setup
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 260);
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+    } catch (e) {
+      console.warn('WebGL initialization failed:', e);
+      return;
+    }
+
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    // 2. Scene Fog & Lighting (Daylight-Cycle Synced)
+    const fog = new THREE.FogExp2(0x93C5FD, 0.013);
+    scene.fog = fog;
+
+    const ambientLight = new THREE.AmbientLight(0xE0F2FE, 0.72);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xFFFBEB, 1.25);
+    dirLight.position.set(35, 65, -30);
+    scene.add(dirLight);
+
+    const rimLight = new THREE.DirectionalLight(0x7ED348, 0.35);
+    rimLight.position.set(-30, 20, 30);
+    scene.add(rimLight);
+
+    // 3. Block Geometry & Materials
+    const blockSize = 1.6;
+    const boxGeom = new THREE.BoxGeometry(blockSize, blockSize, blockSize);
+
+    const grassMat = new THREE.MeshLambertMaterial({ color: 0x5E9D34 });
+    const dirtMat = new THREE.MeshLambertMaterial({ color: 0x5C4033 });
+    const stoneMat = new THREE.MeshLambertMaterial({ color: 0x5A5D64 });
+    const oreMat = new THREE.MeshLambertMaterial({
+      color: 0x3F4349,
+      emissive: 0x10B981,
+      emissiveIntensity: 0.55
+    });
+    const woodMat = new THREE.MeshLambertMaterial({ color: 0x5D3E24 });
+    const leavesMat = new THREE.MeshLambertMaterial({ color: 0x38761D });
+    const lanternMat = new THREE.MeshLambertMaterial({
+      color: 0xF59E0B,
+      emissive: 0xF59E0B,
+      emissiveIntensity: 1.6
+    });
+    const cloudMat = new THREE.MeshLambertMaterial({
+      color: 0xFFFFFF,
+      transparent: true,
+      opacity: 0.85
+    });
+
+    // Positions collections
+    const grassPos = [];
+    const dirtPos = [];
+    const stonePos = [];
+    const orePos = [];
+    const woodPos = [];
+    const leavesPos = [];
+    const cloudPos = [];
+    const lanternPos = [];
+
+    // 4. Procedural Voxel Terrain Generation (Valley & Hills)
+    for (let x = -15; x <= 15; x += 1) {
+      for (let z = -50; z <= 50; z += 1.6) {
+        const valleyCenter = Math.sin(z * 0.08) * 6.5;
+        const dist = Math.abs(x - valleyCenter);
+        let h = Math.sin(x * 0.22) * 2.6 + Math.cos(z * 0.1) * 3.0 + Math.sin((x + z) * 0.12) * 1.8;
+        if (dist < 5.5) h -= (5.5 - dist) * 0.8;
+        const by = Math.round(h);
+
+        grassPos.push({ x: x * blockSize, y: by * blockSize, z: z * blockSize });
+        dirtPos.push({ x: x * blockSize, y: (by - 1) * blockSize, z: z * blockSize });
+
+        if (dist > 6 && by > 1) {
+          if ((x + Math.floor(z) * 7) % 19 === 0) {
+            orePos.push({ x: x * blockSize, y: (by - 2) * blockSize, z: z * blockSize });
+          } else {
+            stonePos.push({ x: x * blockSize, y: (by - 2) * blockSize, z: z * blockSize });
+          }
+        }
+
+        // Hilltop Oak Trees
+        if (dist > 7.2 && by >= 3 && ((x * 13 + Math.floor(z) * 17) % 35 === 0)) {
+          const tx = x * blockSize;
+          const ty = by * blockSize;
+          const tz = z * blockSize;
+          for (let tyOffset = 1; tyOffset <= 4; tyOffset++) {
+            woodPos.push({ x: tx, y: ty + tyOffset * blockSize, z: tz });
+          }
+          for (let lx = -1; lx <= 1; lx++) {
+            for (let lz = -1; lz <= 1; lz++) {
+              for (let ly = 4; ly <= 5; ly++) {
+                if (ly === 5 && (Math.abs(lx) === 1 && Math.abs(lz) === 1)) continue;
+                leavesPos.push({ x: tx + lx * blockSize, y: ty + ly * blockSize, z: tz + lz * blockSize });
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // 5. Floating Sky Islands
+    const islands = [
+      { cx: -13, cy: 11, cz: -35, r: 3, hasTree: true },
+      { cx: 14, cy: 15, cz: -12, r: 3.5, hasLantern: true },
+      { cx: -15, cy: 17, cz: 16, r: 3, hasTree: true },
+      { cx: 12, cy: 13, cz: 42, r: 3.5, hasLantern: true },
+      { cx: 0, cy: 20, cz: -65, r: 4, hasOre: true }
+    ];
+
+    islands.forEach(isl => {
+      const { cx, cy, cz, r, hasTree, hasLantern, hasOre } = isl;
+      const radBlocks = Math.round(r);
+      for (let ix = -radBlocks; ix <= radBlocks; ix++) {
+        for (let iz = -radBlocks; iz <= radBlocks; iz++) {
+          if (ix * ix + iz * iz <= r * r) {
+            grassPos.push({ x: (cx + ix) * blockSize, y: cy * blockSize, z: (cz + iz) * blockSize });
+          }
+        }
+      }
+      const rSub1 = r - 1;
+      for (let ix = -radBlocks; ix <= radBlocks; ix++) {
+        for (let iz = -radBlocks; iz <= radBlocks; iz++) {
+          if (ix * ix + iz * iz <= rSub1 * rSub1) {
+            dirtPos.push({ x: (cx + ix) * blockSize, y: (cy - 1) * blockSize, z: (cz + iz) * blockSize });
+          }
+        }
+      }
+      const rSub2 = r - 1.8;
+      for (let ix = -radBlocks; ix <= radBlocks; ix++) {
+        for (let iz = -radBlocks; iz <= radBlocks; iz++) {
+          if (ix * ix + iz * iz <= rSub2 * rSub2) {
+            if (hasOre && (ix + iz) % 2 === 0) {
+              orePos.push({ x: (cx + ix) * blockSize, y: (cy - 2) * blockSize, z: (cz + iz) * blockSize });
+            } else {
+              stonePos.push({ x: (cx + ix) * blockSize, y: (cy - 2) * blockSize, z: (cz + iz) * blockSize });
+            }
+          }
+        }
+      }
+      stonePos.push({ x: cx * blockSize, y: (cy - 3) * blockSize, z: cz * blockSize });
+
+      if (hasTree) {
+        for (let ty = 1; ty <= 3; ty++) {
+          woodPos.push({ x: cx * blockSize, y: (cy + ty) * blockSize, z: cz * blockSize });
+        }
+        for (let lx = -1; lx <= 1; lx++) {
+          for (let lz = -1; lz <= 1; lz++) {
+            for (let ly = 3; ly <= 4; ly++) {
+              if (ly === 4 && (Math.abs(lx) === 1 && Math.abs(lz) === 1)) continue;
+              leavesPos.push({ x: (cx + lx) * blockSize, y: (cy + ly) * blockSize, z: (cz + lz) * blockSize });
+            }
+          }
+        }
+      }
+      if (hasLantern) {
+        woodPos.push({ x: cx * blockSize, y: (cy + 1) * blockSize, z: cz * blockSize });
+        lanternPos.push({ x: cx * blockSize, y: (cy + 2) * blockSize, z: cz * blockSize });
+      }
+    });
+
+    // 6. Stepped 3D Voxel Clouds
+    const cloudDefs = [
+      { cx: -18, cy: 26, cz: -40, w: 6, d: 3 },
+      { cx: 12, cy: 28, cz: -20, w: 7, d: 4 },
+      { cx: -10, cy: 25, cz: 5, w: 5, d: 3 },
+      { cx: 16, cy: 29, cz: 28, w: 8, d: 4 },
+      { cx: -4, cy: 27, cz: 52, w: 6, d: 3 }
+    ];
+
+    cloudDefs.forEach(c => {
+      for (let ix = -Math.floor(c.w / 2); ix <= Math.floor(c.w / 2); ix++) {
+        for (let iz = -Math.floor(c.d / 2); iz <= Math.floor(c.d / 2); iz++) {
+          cloudPos.push({ x: (c.cx + ix) * blockSize, y: c.cy * blockSize, z: (c.cz + iz) * blockSize });
+        }
+      }
+    });
+
+    // Helper: Build InstancedMesh
+    const dummy = new THREE.Object3D();
+    const createInstancedMesh = (positions, material) => {
+      if (!positions.length) return null;
+      const mesh = new THREE.InstancedMesh(boxGeom, material, positions.length);
+      for (let i = 0; i < positions.length; i++) {
+        dummy.position.set(positions[i].x, positions[i].y, positions[i].z);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+      scene.add(mesh);
+      return mesh;
+    };
+
+    createInstancedMesh(grassPos, grassMat);
+    createInstancedMesh(dirtPos, dirtMat);
+    createInstancedMesh(stonePos, stoneMat);
+    createInstancedMesh(orePos, oreMat);
+    createInstancedMesh(woodPos, woodMat);
+    createInstancedMesh(leavesPos, leavesMat);
+    createInstancedMesh(lanternPos, lanternMat);
+    const cloudMesh = createInstancedMesh(cloudPos, cloudMat);
+
+    // 7. Firefly & XP Particles (Glowing points around floating islands)
+    const particleCount = 70;
+    const particleGeom = new THREE.BufferGeometry();
+    const particlePositions = new Float32Array(particleCount * 3);
+    const particleColors = new Float32Array(particleCount * 3);
+    const baseParticleCoords = [];
+
+    const pColor1 = new THREE.Color(0x34D399); // Emerald
+    const pColor2 = new THREE.Color(0xFBBF24); // Gold
+
+    for (let i = 0; i < particleCount; i++) {
+      const isl = islands[i % islands.length];
+      const px = (isl.cx + (Math.random() - 0.5) * 8) * blockSize;
+      const py = (isl.cy + Math.random() * 5 + 1) * blockSize;
+      const pz = (isl.cz + (Math.random() - 0.5) * 8) * blockSize;
+
+      particlePositions[i * 3] = px;
+      particlePositions[i * 3 + 1] = py;
+      particlePositions[i * 3 + 2] = pz;
+      baseParticleCoords.push({ x: px, y: py, z: pz });
+
+      const c = Math.random() > 0.5 ? pColor1 : pColor2;
+      particleColors[i * 3] = c.r;
+      particleColors[i * 3 + 1] = c.g;
+      particleColors[i * 3 + 2] = c.b;
+    }
+
+    particleGeom.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+    particleGeom.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
+
+    const particleMat = new THREE.PointsMaterial({
+      size: 0.8,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.75,
+      blending: THREE.AdditiveBlending
+    });
+    const particleSystem = new THREE.Points(particleGeom, particleMat);
+    scene.add(particleSystem);
+
+    // 8. Flight Path Spline (Winding gentle valley flight)
+    const flightSpline = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 10, -75),
+      new THREE.Vector3(-10, 14, -40),
+      new THREE.Vector3(8, 16, -10),
+      new THREE.Vector3(12, 13, 20),
+      new THREE.Vector3(-6, 17, 50),
+      new THREE.Vector3(0, 14, 80)
+    ]);
+
+    // 9. Interactive Flight State
+    let isFlyMode = false;
+    let flyT = 0;
+    let flySpeed = 1.0;
+    let mouseX = 0;
+    let mouseY = 0;
+    let targetPitch = 0;
+    let targetYaw = 0;
+    let currentPitch = 0;
+    let currentYaw = 0;
+
+    const currentCamPos = new THREE.Vector3();
+    const currentLookAt = new THREE.Vector3();
+    flightSpline.getPointAt(0, currentCamPos);
+    flightSpline.getPointAt(0.08, currentLookAt);
+    camera.position.copy(currentCamPos);
+    camera.lookAt(currentLookAt);
+
+    // Mouse listener for parallax look-at and fly steering
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      if (isFlyMode) {
+        targetYaw = -mouseX * 0.55;
+        targetPitch = mouseY * 0.40;
+      }
+    }, { passive: true });
+
+    // 10. Daylight Cycle Synchronizer
+    window.sync3DVoxelTheme = (theme) => {
+      if (!theme) return;
+      if (theme === 'day' || theme === 'morning' || theme === 'noon' || theme === 'afternoon') {
+        fog.color.set(0x93C5FD);
+        ambientLight.color.set(0xE0F2FE);
+        ambientLight.intensity = 0.75;
+        dirLight.color.set(0xFFFBEB);
+        dirLight.intensity = 1.25;
+        dirLight.position.set(35, 65, -30);
+        rimLight.color.set(0x7ED348);
+        rimLight.intensity = 0.35;
+        lanternMat.emissive.set(0x78350F);
+        lanternMat.emissiveIntensity = 0.2;
+        oreMat.emissive.set(0x10B981);
+        oreMat.emissiveIntensity = 0.4;
+        particleMat.opacity = 0.2;
+        cloudMat.opacity = 0.85;
+      } else if (theme === 'sunset' || theme === 'dusk') {
+        fog.color.set(0xEA580C);
+        ambientLight.color.set(0x9A3412);
+        ambientLight.intensity = 0.60;
+        dirLight.color.set(0xFB923C);
+        dirLight.intensity = 1.35;
+        dirLight.position.set(50, 25, -45);
+        rimLight.color.set(0xF59E0B);
+        rimLight.intensity = 0.5;
+        lanternMat.emissive.set(0xF59E0B);
+        lanternMat.emissiveIntensity = 1.8;
+        oreMat.emissive.set(0x10B981);
+        oreMat.emissiveIntensity = 0.7;
+        particleMat.opacity = 0.5;
+        cloudMat.opacity = 0.65;
+      } else if (theme === 'night' || theme === 'midnight') {
+        fog.color.set(0x06080F);
+        ambientLight.color.set(0x0F172A);
+        ambientLight.intensity = 0.35;
+        dirLight.color.set(0x60A5FA);
+        dirLight.intensity = 0.65;
+        dirLight.position.set(-35, 55, 35);
+        rimLight.color.set(0x3B82F6);
+        rimLight.intensity = 0.25;
+        lanternMat.emissive.set(0xFBBF24);
+        lanternMat.emissiveIntensity = 2.4;
+        oreMat.emissive.set(0x34D399);
+        oreMat.emissiveIntensity = 1.8;
+        particleMat.opacity = 0.9;
+        cloudMat.opacity = 0.12;
+      }
+    };
+
+    // Apply current theme on load
+    const activeTheme = document.documentElement.getAttribute('data-theme') || 'day';
+    window.sync3DVoxelTheme(activeTheme);
+
+    // 11. Interactive 3D Fly Mode Controls
+    const flyBtn = document.getElementById('mcFlyBtn');
+    const flyExitBtn = document.getElementById('mcFlyExitBtn');
+
+    const enterFlyMode = () => {
+      isFlyMode = true;
+      document.body.classList.add('mc-fly-active');
+      const flyHud = document.getElementById('mcFlyHud');
+      if (flyHud) flyHud.setAttribute('aria-hidden', 'false');
+      if (flyBtn) flyBtn.setAttribute('aria-expanded', 'true');
+    };
+
+    const exitFlyMode = () => {
+      isFlyMode = false;
+      document.body.classList.remove('mc-fly-active');
+      const flyHud = document.getElementById('mcFlyHud');
+      if (flyHud) flyHud.setAttribute('aria-hidden', 'true');
+      if (flyBtn) flyBtn.setAttribute('aria-expanded', 'false');
+      targetPitch = 0;
+      targetYaw = 0;
+    };
+
+    if (flyBtn) flyBtn.addEventListener('click', enterFlyMode);
+    if (flyExitBtn) flyExitBtn.addEventListener('click', exitFlyMode);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isFlyMode) {
+        exitFlyMode();
+      }
+    });
+
+    window.addEventListener('wheel', (e) => {
+      if (!isFlyMode) return;
+      flySpeed = Math.max(0.2, Math.min(3.0, flySpeed + (e.deltaY < 0 ? 0.25 : -0.25)));
+    }, { passive: true });
+
+    // 12. Animation & Render Loop (60fps)
+    let clock = new THREE.Clock();
+    const posTarget = new THREE.Vector3();
+    const lookTarget = new THREE.Vector3();
+
+    const animate = () => {
+      requestAnimationFrame(animate);
+
+      if (prefersReducedMotion && !isFlyMode) {
+        // If reduced motion is requested and not in fly mode, render static/scroll only
+        renderer.render(scene, camera);
+        return;
+      }
+
+      const delta = clock.getDelta();
+      const time = clock.getElapsedTime();
+
+      // Cloud drift
+      if (cloudMesh) {
+        cloudMesh.position.x = Math.sin(time * 0.05) * 4;
+      }
+
+      // Fireflies bobbing
+      const posAttr = particleGeom.attributes.position;
+      for (let i = 0; i < particleCount; i++) {
+        const base = baseParticleCoords[i];
+        posAttr.setY(i, base.y + Math.sin(time * 1.5 + i) * 0.5);
+      }
+      posAttr.needsUpdate = true;
+
+      if (!isFlyMode) {
+        // Normal Scroll Mode: Camera tracks flight spline based on page scroll
+        const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const scrollT = Math.min(1, Math.max(0, scrollY / maxScroll));
+
+        flightSpline.getPointAt(scrollT, posTarget);
+        flightSpline.getPointAt(Math.min(1, scrollT + 0.08), lookTarget);
+
+        // Add subtle mouse-parallax look-at tilt
+        lookTarget.x += mouseX * 3.5;
+        lookTarget.y += mouseY * 2.2;
+
+        currentCamPos.lerp(posTarget, 0.07);
+        currentLookAt.lerp(lookTarget, 0.07);
+
+        camera.position.copy(currentCamPos);
+        camera.lookAt(currentLookAt);
+      } else {
+        // Interactive 3D Fly Mode: Auto-glide along curve + interactive mouse steering
+        flyT = (flyT + delta * 0.035 * flySpeed) % 1.0;
+
+        flightSpline.getPointAt(flyT, posTarget);
+        flightSpline.getPointAt(Math.min(1, (flyT + 0.08) % 1.0), lookTarget);
+
+        currentPitch += (targetPitch - currentPitch) * 0.08;
+        currentYaw += (targetYaw - currentYaw) * 0.08;
+
+        currentCamPos.lerp(posTarget, 0.08);
+        camera.position.copy(currentCamPos);
+
+        camera.lookAt(lookTarget);
+        camera.rotation.y += currentYaw;
+        camera.rotation.x += currentPitch;
+      }
+
+      renderer.render(scene, camera);
+    };
+
+    animate();
+
+    // 13. Window Resize Handler
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    }, { passive: true });
+  };
+
+  /* --------------------------------------------------------------------------
      INITIALIZE ALL MODULES
      -------------------------------------------------------------------------- */
   initAudioTriggers();
@@ -906,4 +1546,8 @@ document.addEventListener('DOMContentLoaded', () => {
   init3DCardTilt();
   initCopyEmail();
   initMobileDrawer();
+  initHeroGrassBlock();
+  initClickXPBurst();
+  initStatusCycler();
+  init3DVoxelEngine();
 });

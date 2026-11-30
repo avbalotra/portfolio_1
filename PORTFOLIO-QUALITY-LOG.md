@@ -496,6 +496,103 @@
 - **Symmetrical Design:** Both Column II cards now feature matching top-right action pills and uncluttered description slots.
 - **Parity & Tests:** Bit-for-bit parity maintained between `index.html` and `portfolio.html`, `portfolio-data.js` labels updated, and 100% test pass verified.
 
+---
+
+## 16. MINECRAFT MOTION GRAPHICS & INTERACTIVE MICRO-EFFECTS
+
+### 1. Interactive Hero Grass Block:
+- **Architecture:**
+  - Encapsulated within `.mc-hero-emblem-wrap` to separate the ambient floating motion (`@keyframes mc-float`) from user interactions.
+  - `#mcHeroEmblem` responds to mouse coordinates with smooth 3D tilt clamped to **max ±12deg** (`perspective(400px) rotateX(...) rotateY(...) scale(1.08)`).
+  - Resets smoothly to neutral alignment on `mouseleave`.
+- **Spring Spin Animation:**
+  - On click (or `Enter`/`Space` key), triggers a 360-degree spring spin:
+    `animation: mc-emblem-spring-spin 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards`.
+  - Spawns a mini celebratory XP orb burst directly at the click coordinates.
+
+### 2. Click XP Orb Burst (`pointer-events: none`):
+- **Dynamic Physics & Particles:**
+  - On clicking any external link or action button (`a[target="_blank"]`, `.mc-btn`, `.mc-project-btn`, `.mc-skill-link-pill`, `.mc-achieve-link`, etc.), spawns **5–7 glowing pixel XP orbs** at the exact click location.
+  - Colors randomly selected from Minecraft emerald lime (`#4ADE80`), deep emerald (`#22C55E`), and gold (`#FACC15`, `#FEF08A`) with glowing radial box-shadows.
+  - Orbs pop outward radially and float upward while shrinking and fading out over **700ms** via GPU-accelerated keyframe animation (`mc-xp-orb-pop`), automatically removing from DOM upon completion.
+
+### 3. Parallax Voxel Clouds:
+- **5 Ethereal Drifting Clouds:**
+  - Expanded `.mc-pixel-clouds` to 5 flat, stepped Minecraft-style pixel clouds drifting at staggered speeds (80s to 115s) with negative animation delays so they start pre-distributed across the sky.
+  - Rendered at low, soft base opacity (**`opacity: 0.14`**) behind frosted cards.
+  - Integrated gentle scroll parallax (`transform: translate3d(0, calc(var(--scroll, 0) * -0.15px), 0)`).
+- **Night Mode Star Vault Protection:**
+  - Automatically hidden at night via `[data-theme="night"] .mc-pixel-clouds, [data-theme="midnight"] .mc-pixel-clouds { opacity: 0 !important; visibility: hidden; }` so night sky stars and moon remain completely unobstructed.
+
+### 4. Live Status Cycler Pill:
+- **Hero Card Placement:**
+  - Integrated into `.mc-hero-badges-row` directly adjacent to the `First-Year B.Tech CS & AI/ML` emerald badge.
+  - Styled as a smoked glass pill (`background: rgba(15, 23, 42, 0.70); backdrop-filter: blur(12px); border: 1px solid rgba(74, 222, 128, 0.35); border-radius: 999px;`).
+  - Features an emerald pulsing radar dot (`.mc-status-pulse-dot`) with soft radial glow.
+- **Cross-Fade Transitions:**
+  - Cycles smoothly every **3.5 seconds** between:
+    1. `Founding Intern @ Kixar`
+    2. `10 Verified S&AI PRs`
+    3. `Building AI & Full-Stack Apps`
+  - Cross-fades using GPU-accelerated `opacity` and `translateY` transitions (350ms fade-out upward, text swap, slide-in from bottom).
+  - Pauses execution when tab is inactive (`document.hidden`) to prevent timer drift and conserve battery.
+
+### 5. Performance & Accessibility:
+- 100% GPU-accelerated properties (`transform`, `opacity`) ensuring 60fps rendering.
+- Full `@media (prefers-reduced-motion: reduce)` support: disables tilt, spin, XP particles, and pulse animations, providing instant, accessible text swaps.
+- Bit-for-bit parity maintained between `index.html` and `portfolio.html` (`diff -u` returns 0).
+
+---
+
+## 17. THREE.JS 3D VOXEL OVERWORLD ENGINE & INTERACTIVE 3D FLY MODE
+
+### 1. Three.js 3D Voxel Overworld Engine:
+- **WebGL Instanced Voxel Geometry:**
+  - Renders a lightweight, 60fps procedural Minecraft Overworld landscape via `<canvas id="mc3dCanvas" class="mc-3d-canvas">` placed inside `.mc-atmosphere-layer`.
+  - Employs `THREE.InstancedMesh` with a single shared `1.6×1.6×1.6` box geometry across only ~7 draw calls:
+    - **Grass Blocks (`grassMat`):** Lush Overworld emerald green (`#5E9D34`) forming rolling hills and valley slopes.
+    - **Dirt Blocks (`dirtMat`):** Rich subterranean soil (`#5C4033`) under surface blocks.
+    - **Stone & Emerald Ore Blocks (`stoneMat`, `oreMat`):** Deep bedrock (`#5A5D64`) and glowing emerald ore veins (`#34D399` / `#10B981`) with emissive highlights.
+    - **Oak Pixel Trees (`woodMat`, `leavesMat`):** Oak tree trunks (`#5D3E24`) with classic 3x3x2 notched leaf canopies (`#38761D`) planted along the ridges.
+    - **Floating Sky Islands:** 5 stepped inverted-pyramid islands hovering in the sky with grass tops, dirt layers, tapering stone tips, lanterns, and sky trees.
+    - **Stepped 3D Voxel Clouds (`cloudMat`):** 5 volumetric stepped cloud formations drifting across the upper atmosphere (`opacity: 0.85`, transparent).
+    - **Firefly & XP Particles:** 70 glowing points with additive blending bobbing gently around the floating islands.
+
+### 2. Scroll-Linked 3D Camera Flythrough:
+- **Flight Path Spline:**
+  - Continuous 3D flight trajectory parameterized along a winding `THREE.CatmullRomCurve3` spanning the entire length of the valley (`Z: -75` to `+80`).
+- **Scroll Tracking & Parallax:**
+  - Page scroll (`0%` to `100%`) smoothly maps to camera flight progress `t` along the spline.
+  - Camera position and look-at target interpolate smoothly (`lerp(0.07)`) to eliminate scroll jitter.
+  - Mouse movement adds subtle look-at parallax (`lookTarget.x += mouseX * 3.5`, `lookTarget.y += mouseY * 2.2`).
+
+### 3. Continuous Daylight Cycle Synchronization:
+- **Dynamic Lighting & Fog Engine (`window.sync3DVoxelTheme`):**
+  - **Day / Morning / Noon:** Bright golden-white directional sunlight (`#FFFBEB`, intensity `1.25`), sky fog (`#93C5FD`), soft green rim light, subtle ore emissive.
+  - **Sunset / Dusk:** Low-angle warm amber sunlight (`#FB923C`, intensity `1.35`), sunset horizon fog (`#EA580C`), glowing lantern blocks (`#F59E0B`, intensity `1.8`), warm cloud tint.
+  - **Night / Dark Mode:** Cool directional moonlight (`#60A5FA`, intensity `0.65`), deep midnight fog (`#06080F`), vibrant emerald ore veins (`#34D399`, intensity `1.8`), glowing lantern beacons (`#FBBF24`, intensity `2.4`), and luminous floating firefly/XP particles (`opacity: 0.9`).
+
+### 4. Interactive "3D Fly Mode" Toggle & Floating HUD:
+- **Top HUD Navbar Toggle (`#mcFlyBtn`):**
+  - Sleek compact pill button (`height: 30px`, font size `11.5px`) with emerald glider icon and label `3D FLY` located right next to the theme toggle, preserving the slim single-row navbar.
+- **Flight Mode Transition:**
+  - Clicking `3D FLY` adds `mc-fly-active` to `body`, smoothly fading and sliding away the foreground cards (`opacity: 0`, `pointer-events: none`, `transform: translateY(24px)`).
+  - Reveals the full uninhibited 3D voxel world with active mouse steering (pitch and yaw).
+  - Floating HUD exit bar (`.mc-fly-hud`) drops down from top center:
+    - Left: Red-highlighted `Exit 3D Flythrough ✕` button (`#mcFlyExitBtn`).
+    - Right: Control tips (`🖱️ Move mouse to steer · 📜 Scroll or auto-glide · [ESC] to exit`).
+  - Scrolling or `Up`/`Down` keys adjust auto-glide flight speed (`0.2x` to `3.0x`).
+  - Clicking `Exit 3D Flythrough ✕` or pressing `Escape` immediately restores all smoked glass portfolio sections smoothly.
+
+### 5. Readability & Performance Safeguards:
+- Foreground content cards maintain high-contrast smoked obsidian glassmorphism (`rgba(15, 18, 24, 0.84)`) with 20px blur and 160% saturation so the 3D voxel flythrough shines subtly beneath without impairing readability.
+- Pixel ratio capped at `Math.min(window.devicePixelRatio, 2)`.
+- Instanced rendering keeps total draw calls at ~7 for the entire 3D scene, locking at 60fps.
+- `@media (prefers-reduced-motion: reduce)` automatically halts continuous camera motion and renders on scroll only.
+- Bit-for-bit parity maintained between `index.html` and `portfolio.html` (`diff -u` returns 0).
+
+
+
 
 
 
