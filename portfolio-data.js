@@ -148,6 +148,7 @@ const PORTFOLIO_DATA = {
       {
         title: "Project Suraag — AI Criminal Intelligence & Knowledge-Graph Platform",
         liveUrl: "https://suraagai.vercel.app/",
+        githubUrl: "https://github.com/suraagsyndicateix-ux/SURAAG-SIH",
         techStack: "AI / NLP Entity Extraction · Knowledge Graphs · Full-Stack Web · Vercel",
         problemStatement: "Investigative case records and unstructured intelligence reports are fragmented across disconnected documents, making multi-entity pattern discovery slow and error-prone.",
         solutionArchitecture: "End-to-end AI/NLP intelligence pipeline (built for Smart India Hackathon 2026 Problem Statement 189) that ingests unstructured reports, extracts entities and relationships, and maps them into an interactive visual knowledge graph for rapid investigative cross-referencing.",

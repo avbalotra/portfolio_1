@@ -664,8 +664,23 @@
   2. `Smart India Hackathon (SIH) 2026 — Project Suraag (Cleared 3 Evaluation Rounds · Final Results Awaited)` (`2026 · Finalist Track`)
   3. `Open-Source Contributor — S&AI-Projects (bash track)` (`November 2026`, 10 PRs)
 - **Zero Style or Layout Regressions:** All smoked dark glassmorphism styling, spacing, and micro-interactions remain 100% intact.
-- **Bit-for-Bit Parity:** `diff -u index.html portfolio.html` returns 0 bytes.
+- **Bit-for-bit Parity:** `diff -u index.html portfolio.html` returns 0 bytes.
 - **Data Sync:** Synchronized `portfolio-data.js` with the 4th achievement item.
+
+---
+
+## 21. PROJECT SURAAG GITHUB REPOSITORY INTEGRATION
+
+### 1. Section 04 Featured Projects Update:
+- **Target Card:** `[A] Project Suraag — AI Criminal Intelligence & Knowledge-Graph Platform` card header (`#projects`).
+- **Added Button:** `GitHub Repo ↗` pointing to `https://github.com/suraagsyndicateix-ux/SURAAG-SIH` with default dark glassmorphism button styling (`class="mc-btn"`), positioned side-by-side with `Live Demo ↗` (`class="mc-btn mc-btn-emerald"`).
+- **Matching Styling:** Identical typography, padding, hover lift, and click particle interactions as the `GitHub Repo ↗` buttons on `[B] LLM Perplexity Explorer` and `[C] Mini Google 1998`.
+
+### 2. Documentation & Data Synchronization:
+- **`portfolio-data.js`:** Added `githubUrl: "https://github.com/suraagsyndicateix-ux/SURAAG-SIH"` under `projects.featured[0]`.
+- **`README.md`:** Added `- **GitHub Repository:** [https://github.com/suraagsyndicateix-ux/SURAAG-SIH](https://github.com/suraagsyndicateix-ux/SURAAG-SIH)` under Featured Project 1.
+- **File Parity:** Maintained 100% bit-for-bit parity between `index.html` and `portfolio.html` (`diff -u` returns 0).
+
 
 
 

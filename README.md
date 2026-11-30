@@ -77,6 +77,7 @@ Authored **10 verified and merged pull requests** to the official [`S-AI-Project
 *Smart India Hackathon (SIH) 2026 Flagship System · Cleared 3 Evaluation Rounds*
 
 - **Live Deployment:** [https://suraagai.vercel.app/](https://suraagai.vercel.app/)
+- **GitHub Repository:** [https://github.com/suraagsyndicateix-ux/SURAAG-SIH](https://github.com/suraagsyndicateix-ux/SURAAG-SIH)
 - **Core Stack:** `AI / NLP Entity Extraction` · `Interactive Knowledge Graphs` · `Full-Stack Web` · `Vercel`
 - **Problem Statement:** Investigative crime records and intelligence case dossiers are fragmented across unstructured documents, making cross-case connection discovery slow, manual, and error-prone.
 - **Solution Architecture:** Built an end-to-end intelligence extraction pipeline that ingests raw case reports, performs automated Named Entity Recognition (suspects, vehicles, weapon classes, locations), and renders interactive graph link analysis for rapid investigative pattern recognition.
